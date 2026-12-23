@@ -1,0 +1,130 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base ─────────────────────────────────────────────── */
+@layer base {
+  html {
+    font-size: 17px;
+    scroll-behavior: smooth;
+  }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    color: #1B1B1F;
+    background: #fff;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Anek Latin', system-ui, sans-serif;
+    font-weight: 700;
+    color: #1B1B1F;
+  }
+  :focus-visible {
+    outline: 2px solid #7A1022;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+/* ── Utilities ────────────────────────────────────────── */
+@layer components {
+  /* Primary button — maroon, white text */
+  .btn-primary {
+    @apply inline-flex items-center justify-center bg-[#7A1022] text-white font-semibold
+           rounded-[12px] transition-colors hover:bg-[#5E0C1A]
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7A1022]
+           focus-visible:ring-offset-2 cursor-pointer;
+  }
+
+  /* Outline button — dark border */
+  .btn-outline {
+    @apply inline-flex items-center justify-center border border-[#1B1B1F] text-[#1B1B1F]
+           font-semibold rounded-[12px] bg-white transition-colors hover:bg-[#F4F4F6]
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B1B1F]
+           focus-visible:ring-offset-2 cursor-pointer;
+  }
+
+  /* Legacy alias */
+  .btn-maroon { @apply btn-primary; }
+
+  /* Form input */
+  .input-field {
+    @apply w-full px-4 py-3 border border-[#E5E5EA] rounded-[12px] text-[17px] text-[#1B1B1F]
+           bg-white outline-none transition-colors
+           focus:border-[#7A1022] focus:ring-2 focus:ring-[#7A1022]/10
+           placeholder:text-[#9999A8];
+  }
+
+  /* Centred content wrapper */
+  .cx {
+    @apply max-w-[1240px] mx-auto px-5 sm:px-8;
+  }
+
+  /* Section vertical padding */
+  .section-pad {
+    @apply py-16 lg:py-[112px];
+  }
+}
+
+/* ── Loading spinner ──────────────────────────────────── */
+.spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid #E5E5EA;
+  border-top-color: #7A1022;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Experience bar (marigold section) ───────────────── */
+.exp-bar {
+  height: 10px;
+  background: #0D9488;
+  border-radius: 5px;
+  width: 0;
+  transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.exp-bar.animated {
+  /* width set via inline style once IntersectionObserver fires */
+}
+
+/* ── Script fonts ─────────────────────────────────────── */
+.font-devanagari { font-family: 'Anek Devanagari', sans-serif; }
+.font-telugu     { font-family: 'Anek Telugu', sans-serif; }
+
+/* ── Modal bottom-sheet on mobile ────────────────────── */
+@media (max-width: 640px) {
+  .modal-sheet {
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    top: auto !important;
+    border-radius: 20px 20px 0 0 !important;
+    max-height: 95dvh !important;
+    overflow-y: auto !important;
+  }
+}
+
+/* ── Sticky pricing panel (course detail pages) ───────── */
+@media (min-width: 1024px) {
+  .pricing-sticky {
+    position: sticky;
+    top: 96px;
+    align-self: start;
+  }
+}
+
+/* ── Scrollbar ────────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #F4F4F6; }
+::-webkit-scrollbar-thumb { background: #7A1022; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #5E0C1A; }
+
+/* ── Reduced motion ───────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .exp-bar { transition: none; }
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
