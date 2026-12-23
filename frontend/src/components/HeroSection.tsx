@@ -5,42 +5,56 @@ import EnquiryModal from './EnquiryModal'
 import { CONTACT, EXPERIENCE } from '../content/siteContent'
 
 /* ─── World connection data ───────────────────────────── */
-// India sits at ~62%, 50% in the right panel (SVG viewBox 0 0 100 100)
-const INDIA = { x: 62, y: 50 }
+// Geographic positions in SVG viewBox "0 0 100 100"
+// x = (lon + 180) / 360 * 100,  y = (90 − lat) / 180 * 100
+const INDIA = { x: 72, y: 40 }
 
 const COUNTRIES = [
   {
     name: 'United Kingdom', exam: 'IELTS', flag: '🇬🇧',
-    x: 10, y: 16,
-    // Bezier control — curves over the top (great-circle style)
-    qx: 24, qy: 2,
+    x: 50, y: 20,
+    qx: 61, qy: 3,          // arc curves north over Russia
     color: '#818CF8',
     particleDur: 2.8,
   },
   {
     name: 'PTE Global', exam: 'PTE Academic', flag: '🌐',
-    x: 90, y: 14,
-    qx: 84, qy: 2,
+    x: 90, y: 18,
+    qx: 84, qy: 6,           // arc sweeps north-east (Pacific)
     color: '#FB923C',
     particleDur: 3.1,
   },
   {
     name: 'Canada', exam: 'CELPIP', flag: '🇨🇦',
-    x: 8, y: 80,
-    qx: 20, qy: 94,
+    x: 21, y: 22,
+    qx: 44, qy: 2,           // long polar arc
     color: '#60A5FA',
     particleDur: 3.5,
   },
   {
     name: 'Australia', exam: 'NAATI CCL', flag: '🇦🇺',
-    x: 90, y: 80,
-    qx: 88, qy: 94,
+    x: 87, y: 68,
+    qx: 82, qy: 56,          // short south arc
     color: '#34D399',
     particleDur: 3.0,
   },
 ]
 
-// Deterministic starfield (no random to avoid hydration issues)
+// Simplified continent outlines in viewBox "0 0 100 100"
+const CONTINENT_PATHS = [
+  "M 2,18 L 28,10 L 36,24 L 29,38 L 24,44 L 17,32 L 11,18 Z",   // North America
+  "M 32,8 L 42,6 L 46,12 L 42,16 L 36,16 L 32,10 Z",             // Greenland
+  "M 24,44 L 30,44 L 41,56 L 39,66 L 30,84 L 27,72 L 24,52 Z",  // South America
+  "M 46,28 L 48,15 L 59,10 L 62,26 L 54,30 L 46,28 Z",           // Europe
+  "M 45,28 L 62,27 L 65,54 L 55,74 L 45,72 L 42,52 L 44,36 Z",  // Africa
+  "M 58,30 L 70,28 L 68,46 L 61,46 L 56,38 Z",                   // Arabia
+  "M 58,10 L 99,8 L 100,22 L 92,30 L 80,36 L 70,32 L 60,22 Z",  // Russia + N Asia
+  "M 76,36 L 87,36 L 85,50 L 79,52 L 75,46 Z",                   // SE Asia
+  "M 76,60 L 93,58 L 100,66 L 96,78 L 85,84 L 76,78 L 74,68 Z", // Australia
+  "M 88,26 L 92,24 L 93,29 L 89,31 L 87,28 Z",                   // Japan
+]
+
+// Deterministic starfield
 const STARS = Array.from({ length: 32 }, (_, i) => ({
   x: parseFloat(((i * 37 + 11) % 97 + 1).toFixed(1)),
   y: parseFloat(((i * 53 + 7) % 95 + 1).toFixed(1)),
@@ -105,8 +119,8 @@ function ConnectionMap() {
               <linearGradient
                 key={i}
                 id={`ag${i}`}
-                x1={`${INDIA.x}%`} y1={`${INDIA.y}%`}
-                x2={`${c.x}%`}    y2={`${c.y}%`}
+                x1={INDIA.x} y1={INDIA.y}
+                x2={c.x}     y2={c.y}
                 gradientUnits="userSpaceOnUse"
               >
                 <stop offset="0%"   stopColor="#9B1223" stopOpacity="0.9" />
@@ -132,6 +146,24 @@ function ConnectionMap() {
 
           {/* Background dot grid */}
           <rect width="100" height="100" fill="url(#dots)" />
+
+          {/* ── Continent fills ──────────────────────── */}
+          {CONTINENT_PATHS.map((d, i) => (
+            <path
+              key={i}
+              d={d}
+              fill="rgba(100,140,210,0.14)"
+              stroke="rgba(130,170,240,0.22)"
+              strokeWidth="0.3"
+            />
+          ))}
+          {/* India highlighted in maroon */}
+          <path
+            d="M 68,30 L 76,30 L 78,46 L 72,52 L 68,44 Z"
+            fill="rgba(155,18,35,0.22)"
+            stroke="rgba(200,60,80,0.4)"
+            strokeWidth="0.3"
+          />
 
           {/* Deep maroon radial glow at India */}
           <radialGradient id="indiaAura" cx="50%" cy="50%" r="50%">
