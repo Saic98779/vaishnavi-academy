@@ -1,228 +1,340 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { CalendarDays } from 'lucide-react'
 import EnquiryModal from './EnquiryModal'
 import { CONTACT, EXPERIENCE } from '../content/siteContent'
 
-/* ─── Orbital visualization data ─────────────────────── */
-// Inner ring: exam types with associated country flags
-const INNER_ITEMS = [
-  { label: 'NAATI CCL', flag: '🇦🇺', color: '#F87171', bg: 'rgba(248,113,113,0.15)' },
-  { label: 'IELTS',     flag: '🇬🇧', color: '#A78BFA', bg: 'rgba(167,139,250,0.15)' },
-  { label: 'PTE',       flag: '🌐',  color: '#FB923C', bg: 'rgba(251,146,60,0.15)'  },
-  { label: 'Spoken',    flag: '🇮🇳', color: '#34D399', bg: 'rgba(52,211,153,0.15)'  },
+/* ─── World connection data ───────────────────────────── */
+// India sits at ~62%, 50% in the right panel (SVG viewBox 0 0 100 100)
+const INDIA = { x: 62, y: 50 }
+
+const COUNTRIES = [
+  {
+    name: 'United Kingdom', exam: 'IELTS', flag: '🇬🇧',
+    x: 10, y: 16,
+    // Bezier control — curves over the top (great-circle style)
+    qx: 24, qy: 2,
+    color: '#818CF8',
+    particleDur: 2.8,
+  },
+  {
+    name: 'PTE Global', exam: 'PTE Academic', flag: '🌐',
+    x: 90, y: 14,
+    qx: 84, qy: 2,
+    color: '#FB923C',
+    particleDur: 3.1,
+  },
+  {
+    name: 'Canada', exam: 'CELPIP', flag: '🇨🇦',
+    x: 8, y: 80,
+    qx: 20, qy: 94,
+    color: '#60A5FA',
+    particleDur: 3.5,
+  },
+  {
+    name: 'Australia', exam: 'NAATI CCL', flag: '🇦🇺',
+    x: 90, y: 80,
+    qx: 88, qy: 94,
+    color: '#34D399',
+    particleDur: 3.0,
+  },
 ]
 
-// Outer ring: countries/students
-const OUTER_ITEMS = [
-  { flag: '🇦🇺', name: 'Australia', color: '#34D399' },
-  { flag: '🇬🇧', name: 'UK',        color: '#A78BFA' },
-  { flag: '🇨🇦', name: 'Canada',    color: '#60A5FA' },
-  { flag: '🌐',  name: 'Global',    color: '#FB923C' },
-]
+// Deterministic starfield (no random to avoid hydration issues)
+const STARS = Array.from({ length: 32 }, (_, i) => ({
+  x: parseFloat(((i * 37 + 11) % 97 + 1).toFixed(1)),
+  y: parseFloat(((i * 53 + 7) % 95 + 1).toFixed(1)),
+  r: [0.45, 0.65, 0.35, 0.8, 0.5][i % 5],
+  opacity: 0.05 + (i % 7) * 0.04,
+  dur: 2.5 + (i % 5) * 0.7,
+  delay: (i % 7) * 0.4,
+}))
 
-/* ─── Orbital Map ─────────────────────────────────────── */
-function OrbitalMap() {
-  const INNER_R   = 100
-  const OUTER_R   = 170
-  const INNER_DUR = 24
-  const OUTER_DUR = 40
+/* ─── Connection Map ──────────────────────────────────── */
+function ConnectionMap() {
+  const [arcCount, setArcCount] = useState(0)   // how many arcs are drawn
+  const [showBadges, setShowBadges] = useState(false)
 
-  /*
-   * Correct orbit technique:
-   *   1. PIVOT div  — zero-size, sits at center (left:50% top:50%), transforms-origin:0 0,
-   *                   rotates CW/CCW → carries the offset child around the center
-   *   2. OFFSET div — positioned at (radius, 0) from pivot, NO rotation here
-   *   3. CENTER div — translate(-50%,-50%) to visually center the badge on the orbit circle
-   *   4. CONTENT    — counter-rotates around its own center to stay upright
-   */
-  function OrbitItem({
-    items,
-    radius,
-    duration,
-    direction,
-  }: {
-    items: typeof INNER_ITEMS | typeof OUTER_ITEMS
-    radius: number
-    duration: number
-    direction: 'cw' | 'ccw'
-  }) {
-    const fwd  = direction === 'cw'  ? 'va-cw'  : 'va-ccw'
-    const back = direction === 'cw'  ? 'va-ccw' : 'va-cw'
-
-    return (
-      <>
-        {items.map((item, i) => {
-          const pct   = i / items.length
-          const delay = -(pct * duration)
-          const isInner = 'label' in item
-
-          return (
-            <div
-              key={isInner ? (item as typeof INNER_ITEMS[0]).label : (item as typeof OUTER_ITEMS[0]).name}
-              style={{
-                position: 'absolute',
-                left: '50%', top: '50%',
-                width: 0, height: 0,
-                transformOrigin: '0 0',
-                animation: `${fwd} ${duration}s linear infinite`,
-                animationDelay: `${delay}s`,
-              }}
-            >
-              {/* offset — just positions badge at radius, no transform */}
-              <div style={{ position: 'absolute', left: radius, top: 0 }}>
-                {/* centering — static translate only */}
-                <div style={{ transform: 'translate(-50%,-50%)' }}>
-                  {/* content — counter-rotates around own center to stay upright */}
-                  <div
-                    style={{
-                      animation: `${back} ${duration}s linear infinite`,
-                      animationDelay: `${delay}s`,
-                      display: 'flex',
-                      flexDirection: 'column',
-                      alignItems: 'center',
-                      gap: 4,
-                    }}
-                  >
-                    {isInner ? (() => {
-                      const it = item as typeof INNER_ITEMS[0]
-                      return (
-                        <>
-                          <div style={{
-                            width: 42, height: 42, borderRadius: '50%',
-                            display: 'flex', alignItems: 'center', justifyContent: 'center',
-                            fontSize: 22,
-                            background: `${it.color}20`,
-                            border: `2px solid ${it.color}`,
-                            boxShadow: `0 0 18px ${it.color}55`,
-                          }}>
-                            {it.flag}
-                          </div>
-                          <div style={{
-                            fontSize: 10, fontWeight: 700, whiteSpace: 'nowrap',
-                            padding: '2px 8px', borderRadius: 999,
-                            background: it.bg,
-                            border: `1px solid ${it.color}55`,
-                            color: it.color,
-                          }}>
-                            {it.label}
-                          </div>
-                        </>
-                      )
-                    })() : (() => {
-                      const it = item as typeof OUTER_ITEMS[0]
-                      return (
-                        <>
-                          <div style={{
-                            width: 46, height: 46, borderRadius: '50%',
-                            display: 'flex', alignItems: 'center', justifyContent: 'center',
-                            fontSize: 24,
-                            background: `${it.color}18`,
-                            border: `2px solid ${it.color}`,
-                            boxShadow: `0 0 22px ${it.color}55`,
-                          }}>
-                            {it.flag}
-                          </div>
-                          <span style={{
-                            fontSize: 10, fontWeight: 600, whiteSpace: 'nowrap',
-                            color: 'rgba(255,255,255,0.65)',
-                          }}>
-                            {it.name}
-                          </span>
-                        </>
-                      )
-                    })()}
-                  </div>
-                </div>
-              </div>
-            </div>
-          )
-        })}
-      </>
-    )
-  }
+  useEffect(() => {
+    const timers = [
+      setTimeout(() => setArcCount(1), 350),
+      setTimeout(() => setArcCount(2), 850),
+      setTimeout(() => setArcCount(3), 1350),
+      setTimeout(() => setArcCount(4), 1850),
+      setTimeout(() => setShowBadges(true), 2600),
+    ]
+    return () => timers.forEach(clearTimeout)
+  }, [])
 
   return (
     <>
       <style>{`
-        @keyframes va-cw  { from{transform:rotate(0deg)}   to{transform:rotate(360deg)}  }
-        @keyframes va-ccw { from{transform:rotate(0deg)}   to{transform:rotate(-360deg)} }
-        @keyframes va-pulse { 0%,100%{opacity:.4;transform:scale(1)} 50%{opacity:0;transform:scale(1.12)} }
+        @keyframes va-twinkle {
+          0%,100% { opacity: var(--star-op); }
+          50%      { opacity: calc(var(--star-op) * 0.25); }
+        }
+        @keyframes va-ring-pulse {
+          0%,100% { opacity: 0.45; transform: scale(1);    }
+          50%      { opacity: 0;    transform: scale(1.14); }
+        }
+        @keyframes va-badge-pop {
+          from { opacity: 0; transform: translate(-50%,-50%) scale(0.55); }
+          to   { opacity: 1; transform: translate(-50%,-50%) scale(1);    }
+        }
+        @keyframes va-india-pop {
+          from { opacity: 0; transform: scale(0.4); }
+          to   { opacity: 1; transform: scale(1);   }
+        }
+        @keyframes va-dot-float {
+          0%,100% { transform: translateY(0px);   }
+          50%      { transform: translateY(-6px);  }
+        }
       `}</style>
 
-      <div
-        className="relative flex items-center justify-center w-full h-full select-none"
-        aria-hidden="true"
-      >
-        {/* Background */}
-        <svg className="absolute inset-0 w-full h-full">
+      <div className="relative w-full h-full select-none overflow-hidden" aria-hidden="true">
+
+        {/* ── SVG: stars · glows · arcs · particles ── */}
+        <svg
+          className="absolute inset-0 w-full h-full"
+          viewBox="0 0 100 100"
+          preserveAspectRatio="none"
+        >
           <defs>
-            <pattern id="odots2" width="22" height="22" patternUnits="userSpaceOnUse">
-              <circle cx="11" cy="11" r="0.8" fill="rgba(255,255,255,0.06)" />
+            {/* Per-arc gradient: maroon → country colour */}
+            {COUNTRIES.map((c, i) => (
+              <linearGradient
+                key={i}
+                id={`ag${i}`}
+                x1={`${INDIA.x}%`} y1={`${INDIA.y}%`}
+                x2={`${c.x}%`}    y2={`${c.y}%`}
+                gradientUnits="userSpaceOnUse"
+              >
+                <stop offset="0%"   stopColor="#9B1223" stopOpacity="0.9" />
+                <stop offset="100%" stopColor={c.color}  stopOpacity="0.9" />
+              </linearGradient>
+            ))}
+
+            {/* Soft glow filter for arcs */}
+            <filter id="arcBloom" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="0.55" result="b" />
+              <feMerge>
+                <feMergeNode in="b" />
+                <feMergeNode in="b" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+
+            {/* Dot-grid pattern */}
+            <pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse">
+              <circle cx="4" cy="4" r="0.35" fill="rgba(255,255,255,0.055)" />
             </pattern>
-            <radialGradient id="oglow2" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#7A1022" stopOpacity="0.2" />
-              <stop offset="100%" stopColor="transparent" stopOpacity="0" />
-            </radialGradient>
           </defs>
-          <rect width="100%" height="100%" fill="url(#odots2)" />
-          <rect width="100%" height="100%" fill="url(#oglow2)" />
+
+          {/* Background dot grid */}
+          <rect width="100" height="100" fill="url(#dots)" />
+
+          {/* Deep maroon radial glow at India */}
+          <radialGradient id="indiaAura" cx="50%" cy="50%" r="50%">
+            <stop offset="0%"   stopColor="#7A1022" stopOpacity="0.28" />
+            <stop offset="100%" stopColor="#7A1022" stopOpacity="0"    />
+          </radialGradient>
+          <ellipse cx={INDIA.x} cy={INDIA.y} rx="22" ry="18" fill="url(#indiaAura)" />
+
+          {/* Per-country soft glow halos */}
+          {COUNTRIES.map((c, i) => (
+            <ellipse
+              key={i}
+              cx={c.x} cy={c.y}
+              rx="11" ry="9"
+              fill={c.color}
+              opacity="0.08"
+            />
+          ))}
+
+          {/* Stars */}
+          {STARS.map((s, i) => (
+            <circle
+              key={i}
+              cx={s.x} cy={s.y}
+              r={s.r}
+              fill="white"
+              style={{
+                '--star-op': s.opacity,
+                animation: `va-twinkle ${s.dur}s ease-in-out ${s.delay}s infinite`,
+              } as React.CSSProperties}
+            />
+          ))}
+
+          {/* ── Arcs + particles ─────────────────── */}
+          {COUNTRIES.map((c, i) => {
+            if (arcCount <= i) return null
+            const path = `M ${INDIA.x} ${INDIA.y} Q ${c.qx} ${c.qy} ${c.x} ${c.y}`
+            return (
+              <g key={c.name} filter="url(#arcBloom)">
+                {/* Wide soft glow arc */}
+                <motion.path
+                  d={path}
+                  stroke={c.color}
+                  strokeWidth="1.2"
+                  fill="none"
+                  strokeLinecap="round"
+                  strokeOpacity="0.18"
+                  strokeDasharray="220"
+                  initial={{ strokeDashoffset: 220 }}
+                  animate={{ strokeDashoffset: 0 }}
+                  transition={{ duration: 1.1, ease: [0.4, 0, 0.2, 1] }}
+                />
+                {/* Gradient main arc */}
+                <motion.path
+                  d={path}
+                  stroke={`url(#ag${i})`}
+                  strokeWidth="0.45"
+                  fill="none"
+                  strokeLinecap="round"
+                  strokeDasharray="220"
+                  initial={{ strokeDashoffset: 220 }}
+                  animate={{ strokeDashoffset: 0 }}
+                  transition={{ duration: 1.1, ease: [0.4, 0, 0.2, 1] }}
+                />
+
+                {/* Traveling particle stream — 3 dots per arc */}
+                {showBadges && (
+                  <>
+                    {/* Leading bright dot */}
+                    <circle r="1.05" fill={c.color} opacity="0.95">
+                      <animateMotion path={path} dur={`${c.particleDur}s`}
+                        repeatCount="indefinite" begin="0s"
+                        calcMode="spline" keySplines="0.4 0 0.6 1" keyTimes="0;1" />
+                    </circle>
+                    {/* Mid dot */}
+                    <circle r="0.7" fill={c.color} opacity="0.6">
+                      <animateMotion path={path} dur={`${c.particleDur}s`}
+                        repeatCount="indefinite" begin={`${c.particleDur * 0.33}s`}
+                        calcMode="spline" keySplines="0.4 0 0.6 1" keyTimes="0;1" />
+                    </circle>
+                    {/* Tail dot */}
+                    <circle r="0.42" fill={c.color} opacity="0.35">
+                      <animateMotion path={path} dur={`${c.particleDur}s`}
+                        repeatCount="indefinite" begin={`${c.particleDur * 0.66}s`}
+                        calcMode="spline" keySplines="0.4 0 0.6 1" keyTimes="0;1" />
+                    </circle>
+                  </>
+                )}
+              </g>
+            )
+          })}
         </svg>
 
-        {/* Orbit guide rings */}
-        {[INNER_R * 2, OUTER_R * 2].map((d, ri) => (
-          <div key={d} style={{
+        {/* ── India badge (HTML — no SVG distortion on rings) ── */}
+        <div
+          style={{
             position: 'absolute',
-            width: d, height: d,
-            borderRadius: '50%',
-            border: `1px dashed rgba(255,255,255,${ri === 0 ? 0.1 : 0.07})`,
-          }} />
-        ))}
-
-        {/* Inner ring: exams (clockwise) */}
-        <OrbitItem items={INNER_ITEMS} radius={INNER_R} duration={INNER_DUR} direction="cw" />
-
-        {/* Outer ring: countries (counter-clockwise) */}
-        <OrbitItem items={OUTER_ITEMS} radius={OUTER_R} duration={OUTER_DUR} direction="ccw" />
-
-        {/* Centre: India badge */}
-        <div style={{ position: 'relative', zIndex: 20, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
-          {[66, 88, 112].map((size, ri) => (
+            left: `${INDIA.x}%`, top: `${INDIA.y}%`,
+            transform: 'translate(-50%,-50%)',
+            zIndex: 20,
+            display: 'flex', flexDirection: 'column', alignItems: 'center',
+          }}
+        >
+          {/* Pulsing rings */}
+          {[64, 86, 112].map((size, ri) => (
             <div key={ri} style={{
               position: 'absolute',
               width: size, height: size,
               top: '50%', left: '50%',
               marginTop: -(size / 2), marginLeft: -(size / 2),
               borderRadius: '50%',
-              border: '1.5px solid rgba(122,16,34,0.7)',
-              animation: 'va-pulse 2.8s ease-out infinite',
-              animationDelay: `${ri * 0.7}s`,
+              border: '1.5px solid rgba(155,18,35,0.65)',
+              animation: 'va-ring-pulse 2.8s ease-out infinite',
+              animationDelay: `${ri * 0.75}s`,
             }} />
           ))}
+          {/* Core */}
           <div style={{
             width: 58, height: 58, borderRadius: '50%',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             fontSize: 28,
-            background: 'linear-gradient(135deg,#9B1223,#5A0912)',
-            boxShadow: '0 0 40px rgba(122,16,34,0.75), 0 0 80px rgba(122,16,34,0.3)',
+            background: 'linear-gradient(135deg,#9B1223 0%,#5A0912 100%)',
+            boxShadow: '0 0 0 3px rgba(155,18,35,0.3), 0 0 40px rgba(122,16,34,0.8), 0 0 80px rgba(122,16,34,0.35)',
             position: 'relative', zIndex: 10,
+            animation: 'va-india-pop 0.6s cubic-bezier(0.34,1.56,0.64,1) 0.2s both',
           }}>🇮🇳</div>
+          {/* Label */}
           <div style={{
-            marginTop: 10, background: 'white', borderRadius: 8,
-            padding: '3px 10px', fontSize: 11, fontWeight: 700,
-            color: '#1B1B1F', whiteSpace: 'nowrap',
-            boxShadow: '0 2px 12px rgba(0,0,0,0.4)',
-            position: 'relative', zIndex: 10,
-          }}>Teacher · India</div>
+            marginTop: 10, zIndex: 10, position: 'relative',
+            background: 'rgba(255,255,255,0.95)',
+            backdropFilter: 'blur(8px)',
+            borderRadius: 8, padding: '3px 12px',
+            fontSize: 11, fontWeight: 700, color: '#1B1B1F',
+            whiteSpace: 'nowrap',
+            boxShadow: '0 2px 16px rgba(0,0,0,0.5)',
+            animation: 'va-india-pop 0.5s cubic-bezier(0.34,1.56,0.64,1) 0.5s both',
+          }}>
+            Teacher · India
+          </div>
         </div>
 
+        {/* ── Country badges ────────────────────────── */}
+        {COUNTRIES.map((c, i) => (
+          <div
+            key={c.name}
+            style={{
+              position: 'absolute',
+              left: `${c.x}%`, top: `${c.y}%`,
+              transform: 'translate(-50%,-50%)',
+              zIndex: 10,
+              opacity: showBadges ? 1 : 0,
+              animation: showBadges
+                ? `va-badge-pop 0.55s cubic-bezier(0.34,1.56,0.64,1) ${i * 0.1}s both`
+                : 'none',
+              display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 5,
+            }}
+          >
+            {/* Flag circle with glow */}
+            <div style={{
+              width: 46, height: 46, borderRadius: '50%',
+              display: 'flex', alignItems: 'center', justifyContent: 'center',
+              fontSize: 23,
+              background: `${c.color}1A`,
+              border: `2px solid ${c.color}`,
+              boxShadow: `0 0 0 4px ${c.color}18, 0 0 24px ${c.color}60`,
+              animation: `va-dot-float ${3 + i * 0.4}s ease-in-out ${i * 0.5}s infinite`,
+            }}>
+              {c.flag}
+            </div>
+            {/* Glass label card */}
+            <div style={{
+              background: 'rgba(5,10,24,0.82)',
+              backdropFilter: 'blur(12px)',
+              border: `1px solid ${c.color}35`,
+              borderRadius: 9,
+              padding: '4px 10px',
+              textAlign: 'center',
+              boxShadow: `0 4px 20px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.06)`,
+            }}>
+              <div style={{ fontSize: 10, fontWeight: 700, color: 'white', whiteSpace: 'nowrap', lineHeight: 1.3 }}>
+                {c.name}
+              </div>
+              <div style={{
+                fontSize: 9, fontWeight: 700, whiteSpace: 'nowrap',
+                color: c.color, textTransform: 'uppercase', letterSpacing: '0.08em',
+                lineHeight: 1.4,
+              }}>
+                {c.exam}
+              </div>
+            </div>
+          </div>
+        ))}
+
+        {/* Caption */}
         <p style={{
-          position: 'absolute', bottom: 12, left: 0, right: 0, textAlign: 'center',
-          fontSize: 9, fontWeight: 600, letterSpacing: '0.16em',
-          textTransform: 'uppercase', color: 'rgba(255,255,255,0.18)',
+          position: 'absolute', bottom: 10, left: 0, right: 0,
+          textAlign: 'center', fontSize: 9, fontWeight: 600,
+          letterSpacing: '0.16em', textTransform: 'uppercase',
+          color: 'rgba(255,255,255,0.15)',
         }}>
           One teacher · 4 countries · 5 exams
         </p>
+
       </div>
     </>
   )
@@ -245,7 +357,6 @@ export default function HeroSection() {
         aria-label="Hero"
         style={{ background: '#0F172A', paddingTop: 76 }}
       >
-        {/* ── Main hero grid ───────────────────────── */}
         <div className="max-w-[1240px] mx-auto px-5 sm:px-8">
           <div className="grid lg:grid-cols-[55%_45%] lg:min-h-[calc(100vh-76px-172px)] lg:max-h-[640px]">
 
@@ -272,29 +383,19 @@ export default function HeroSection() {
                 className="font-heading font-bold leading-[1.04] mb-6"
                 style={{ fontSize: 'clamp(38px, 5.5vw, 70px)', letterSpacing: '-0.025em' }}
               >
-                <motion.span
-                  className="block text-white"
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.4 }}
-                >
+                <motion.span className="block text-white"
+                  initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.4 }}>
                   Your NAATI,
                 </motion.span>
-                <motion.span
-                  className="block text-white"
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.4, delay: 0.08 }}
-                >
+                <motion.span className="block text-white"
+                  initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.4, delay: 0.08 }}>
                   IELTS or PTE teacher,
                 </motion.span>
-                <motion.span
-                  className="block"
-                  initial={{ opacity: 0, y: 16 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.4, delay: 0.16 }}
-                  style={{ color: '#F87171' }}
-                >
+                <motion.span className="block" style={{ color: '#F87171' }}
+                  initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.4, delay: 0.16 }}>
                   live on Google Meet.
                 </motion.span>
               </h1>
@@ -303,8 +404,7 @@ export default function HeroSection() {
               <motion.p
                 className="text-[18px] sm:text-[19px] leading-relaxed mb-8 max-w-[480px]"
                 style={{ color: 'rgba(255,255,255,0.6)' }}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
+                initial={{ opacity: 0 }} animate={{ opacity: 1 }}
                 transition={{ duration: 0.4, delay: 0.24 }}
               >
                 One-to-one and group classes with M. Swarnalata Brundavani —{' '}
@@ -314,9 +414,8 @@ export default function HeroSection() {
 
               {/* CTAs */}
               <motion.div
-                className="flex flex-wrap gap-3 mb-9"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
+                className="flex flex-wrap gap-3"
+                initial={{ opacity: 0 }} animate={{ opacity: 1 }}
                 transition={{ duration: 0.4, delay: 0.3 }}
               >
                 <button
@@ -328,9 +427,8 @@ export default function HeroSection() {
                 </button>
                 <a
                   href={`${CONTACT.whatsappUrl}?text=${encodeURIComponent("Hi, I'd like to know more about your classes.")}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-[12px] text-[16px] font-semibold transition-all"
+                  target="_blank" rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-[12px] text-[16px] font-semibold"
                   style={{
                     border: '1.5px solid rgba(255,255,255,0.2)',
                     color: 'rgba(255,255,255,0.85)',
@@ -341,21 +439,15 @@ export default function HeroSection() {
                   WhatsApp
                 </a>
               </motion.div>
-
             </div>
 
-            {/* ── Right: orbital map ───────────────── */}
-            <div
-              className="relative my-8 lg:my-0"
-              style={{ minHeight: 420 }}
-            >
-              <OrbitalMap />
+            {/* ── Right: world connection map ──────── */}
+            <div className="relative my-8 lg:my-0" style={{ minHeight: 420 }}>
+              <ConnectionMap />
             </div>
 
           </div>
         </div>
-
-
       </section>
 
       <EnquiryModal
