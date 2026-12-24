@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { Menu, X, ChevronDown } from 'lucide-react'
 import EnquiryModal from './EnquiryModal'
+import { BRAND_NAME } from '../content/siteContent'
 
 const TEST_PREP_LINKS = [
   { label: 'NAATI CCL Hindi',  to: '/test-prep/naati-ccl-hindi' },
@@ -57,7 +58,7 @@ export default function Navbar() {
             to="/"
             className="font-heading font-bold text-[22px] text-[#7A1022] leading-none flex-shrink-0"
           >
-            Vaishnavi Academy
+            {BRAND_NAME}
           </Link>
 
           {/* Desktop nav */}

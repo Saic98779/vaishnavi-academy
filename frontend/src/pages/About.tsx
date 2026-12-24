@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { CheckCircle } from 'lucide-react'
-import { TEACHER_NAME, QUALIFICATIONS, EXPERIENCE, TEACHER_BIO, BRAND_NAME } from '../content/siteContent'
+import { TEACHER_NAME, QUALIFICATIONS, EXPERIENCE, TEACHER_BIO, BRAND_NAME, BRAND_TAGLINE } from '../content/siteContent'
 import EnquiryModal from '../components/EnquiryModal'
 
 const COURSES_OFFERED = [
@@ -16,19 +16,24 @@ const COURSES_OFFERED = [
 
 const EXPERIENCE_CARDS = [
   {
-    years:  EXPERIENCE.spokenHindi,
+    years:  `${EXPERIENCE.spokenHindi}`,
     label:  'Years teaching Spoken Hindi',
     desc:   'Native Hindi speaker guiding students from beginner to confident, conversational fluency.',
   },
   {
-    years:  EXPERIENCE.naatiHindi,
+    years:  `${EXPERIENCE.naatiHindi}`,
     label:  'Years teaching NAATI CCL Hindi',
     desc:   'Specialist NAATI CCL Hindi preparation with deep knowledge of test formats and community dialogue topics.',
   },
   {
-    years:  EXPERIENCE.naatiTelugu,
+    years:  `${EXPERIENCE.naatiTelugu}+`,
     label:  'Years teaching NAATI CCL Telugu',
     desc:   'Expert NAATI CCL Telugu coaching covering all official community dialogue categories.',
+  },
+  {
+    years:  `${EXPERIENCE.ielts}+`,
+    label:  'Years teaching IELTS · PTE · CELPIP',
+    desc:   'English proficiency test preparation with personalised strategies for each exam format.',
   },
 ]
 
@@ -44,7 +49,7 @@ export default function About() {
           <div className="max-w-[1240px] mx-auto px-5 sm:px-8">
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.3 }}>
               <p className="text-[13px] font-semibold uppercase tracking-widest text-[#7A1022] mb-3">
-                Meet your teacher
+                Your language teacher
               </p>
               <h1
                 className="font-heading font-bold text-[#1B1B1F] mb-4 leading-tight"
@@ -52,8 +57,11 @@ export default function About() {
               >
                 {TEACHER_NAME}
               </h1>
-              <p className="text-[18px] text-[#55555F] mb-6">
+              <p className="text-[18px] text-[#55555F] mb-2">
                 Language Teacher · {BRAND_NAME}
+              </p>
+              <p className="text-[14px] italic mb-6" style={{ color: '#7A1022' }}>
+                {BRAND_TAGLINE}
               </p>
 
               {/* Qualification badges */}
@@ -141,10 +149,10 @@ export default function About() {
               className="font-heading font-bold text-[#1B1B1F] mb-10 text-center"
               style={{ fontSize: 'clamp(24px, 3vw, 36px)', letterSpacing: '-0.02em' }}
             >
-              Teaching experience
+              Years of expertise
             </h2>
 
-            <div className="grid md:grid-cols-3 gap-6 max-w-[900px] mx-auto">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-[1000px] mx-auto">
               {EXPERIENCE_CARDS.map(({ years, label, desc }, i) => (
                 <motion.div
                   key={label}

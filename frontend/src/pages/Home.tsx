@@ -117,43 +117,6 @@ const COURSES_LIST = [
   },
 ]
 
-const EXERCISES = [
-  {
-    id: 'naati-ccl-hindi',
-    tab: 'NAATI CCL Hindi',
-    instruction: 'Listen to the dialogue and interpret it into Hindi.',
-    prompt: '[Audio sample — to be provided by teacher]',
-    modelAnswer: '[Model interpretation — to be verified by teacher]',
-  },
-  {
-    id: 'naati-ccl-telugu',
-    tab: 'NAATI CCL Telugu',
-    instruction: 'Listen to the dialogue and interpret it into Telugu.',
-    prompt: '[Audio sample — to be provided by teacher]',
-    modelAnswer: '[Model interpretation — to be verified by teacher]',
-  },
-  {
-    id: 'ielts',
-    tab: 'IELTS',
-    instruction: 'Task 1 mini-exercise: Describe the main trend shown in the data below.',
-    prompt: '[Sample chart or graph — to be provided by teacher]',
-    modelAnswer: '[Model answer — to be verified by teacher]',
-  },
-  {
-    id: 'pte',
-    tab: 'PTE',
-    instruction: 'Read Aloud practice: Read the following sentence clearly and fluently.',
-    prompt: '"The community centre offers a range of services for local residents throughout the year."',
-    modelAnswer: 'Focus on: clear pronunciation, natural rhythm, and confident delivery.',
-  },
-  {
-    id: 'spoken-hindi',
-    tab: 'Spoken Hindi',
-    instruction: 'Write a sentence to introduce yourself in Hindi.',
-    prompt: 'Think about: your name, where you are from, what you do.',
-    modelAnswer: 'Example: मेरा नाम [नाम] है। मैं [शहर] से हूँ।\n(Mera naam [naam] hai. Main [sheher] se hoon.)',
-  },
-]
 
 export default function Home() {
   const [enquiryOpen, setEnquiryOpen] = useState(false)
@@ -228,7 +191,7 @@ export default function Home() {
                 className="font-heading font-bold text-[#1B1B1F] mb-6"
                 style={{ fontSize: 'clamp(28px, 3.5vw, 44px)', letterSpacing: '-0.02em' }}
               >
-                Meet your teacher
+                Your language teacher
               </h2>
               <div className="space-y-4 text-[17px] leading-relaxed text-[#55555F]">
                 {TEACHER_BIO.split('\n\n').map((para, i) => (
@@ -313,19 +276,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 6. TRY A QUESTION */}
-      <section className="py-16 lg:py-[112px] bg-white" id="try-a-question">
-        <div className="max-w-[1240px] mx-auto px-5 sm:px-8">
-          <h2
-            className="font-heading font-bold text-[#1B1B1F] mb-10"
-            style={{ fontSize: 'clamp(28px, 3.5vw, 44px)', letterSpacing: '-0.02em' }}
-          >
-            Try a question
-          </h2>
-          <TryAQuestion onDemoClick={() => setEnquiryOpen(true)} />
-        </div>
-      </section>
-
       {/* 7. FAQ */}
       <section className="py-16 lg:py-[112px] bg-white" id="faq">
         <div className="max-w-[800px] mx-auto px-5 sm:px-8">
@@ -396,84 +346,3 @@ export default function Home() {
   )
 }
 
-/* ─── Try a Question widget ──────────────────────────── */
-
-function TryAQuestion({ onDemoClick }: { onDemoClick: () => void }) {
-  const [activeTab,  setActiveTab]  = useState(0)
-  const [revealed,   setRevealed]   = useState(false)
-  const [userAnswer, setUserAnswer] = useState('')
-
-  const ex = EXERCISES[activeTab]
-
-  const handleTabChange = (i: number) => {
-    setActiveTab(i)
-    setRevealed(false)
-    setUserAnswer('')
-  }
-
-  return (
-    <div className="rounded-[24px] border border-[#E5E5EA] overflow-hidden bg-white">
-      {/* Tabs */}
-      <div className="flex overflow-x-auto border-b border-[#E5E5EA]">
-        {EXERCISES.map((e, i) => (
-          <button
-            key={e.id}
-            onClick={() => handleTabChange(i)}
-            className="flex-shrink-0 px-5 py-3.5 text-[14px] font-medium font-heading transition-colors"
-            style={
-              activeTab === i
-                ? { color: '#7A1022', borderBottom: '2px solid #7A1022', background: '#fef2f4' }
-                : { color: '#55555F', borderBottom: '2px solid transparent' }
-            }
-          >
-            {e.tab}
-          </button>
-        ))}
-      </div>
-
-      <div className="p-6 lg:p-8">
-        <p className="text-[16px] font-medium text-[#1B1B1F] mb-4">{ex.instruction}</p>
-
-        <div className="rounded-[12px] px-5 py-4 mb-5 text-[15px] text-[#55555F] bg-[#F4F4F6]">
-          {ex.prompt}
-        </div>
-
-        <textarea
-          rows={3}
-          value={userAnswer}
-          onChange={(e) => setUserAnswer(e.target.value)}
-          placeholder="Type your answer here…"
-          className="input-field resize-none mb-4"
-          aria-label="Your answer"
-        />
-
-        {!revealed ? (
-          <button
-            onClick={() => setRevealed(true)}
-            className="btn-primary px-6 py-2.5 text-[15px]"
-          >
-            Reveal model answer
-          </button>
-        ) : (
-          <div className="rounded-[12px] px-5 py-4 mb-4 bg-[#F4F4F6] border border-[#E5E5EA]">
-            <div className="text-[11px] uppercase tracking-widest font-heading font-semibold mb-2 text-[#7A1022]">
-              Model answer
-            </div>
-            <p className="text-[15px] leading-relaxed text-[#1B1B1F] whitespace-pre-line">
-              {ex.modelAnswer}
-            </p>
-          </div>
-        )}
-
-        <div className="mt-6 pt-5 border-t border-[#E5E5EA]">
-          <p className="text-[15px] text-[#55555F] mb-3">
-            Want feedback on your answer from the teacher?
-          </p>
-          <button onClick={onDemoClick} className="btn-primary px-7 py-2.5 text-[15px]">
-            Get feedback in a free demo
-          </button>
-        </div>
-      </div>
-    </div>
-  )
-}

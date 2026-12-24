@@ -10,7 +10,8 @@
 
 /* ─── BUSINESS FACTS ─────────────────────────────────── */
 
-export const BRAND_NAME = 'Vaishnavi Academy'
+export const BRAND_NAME = 'Vaishnavi Language Academy'
+export const BRAND_TAGLINE = 'Expert language coaching, live and personal.'
 export const SPOKEN_HINDI_BRAND = 'Vaishnavi Spoken Hindi Tutorials'
 export const TEACHER_NAME = 'M. Swarnalata Brundavani'
 export const TEACHER_SHORT = 'Swarnalata ma\'am'
@@ -24,7 +25,10 @@ export const QUALIFICATIONS = [
 export const EXPERIENCE = {
   spokenHindi: 23,       // years
   naatiHindi:  11.5,     // years
-  naatiTelugu: 6,        // years
+  naatiTelugu: 7,        // years
+  ielts:       6,        // years
+  pte:         6,        // years
+  celpip:      6,        // years
 }
 
 export const CONTACT = {
@@ -76,8 +80,8 @@ export const COURSE_META = {
     shortName:        'NAATI Telugu',
     nativeScript:     'తెలుగు',
     nativeScriptLang: 'telugu',
-    tagline:          'Earn 5 PR points with expert NAATI CCL Telugu coaching — 6 years specialised experience.',
-    teacherYears:     6,
+    tagline:          'Earn 5 PR points with expert NAATI CCL Telugu coaching — 7+ years specialised experience.',
+    teacherYears:     7,
     freeStudyMaterial: '[CONFIRM — PLACEHOLDER]',
     scriptExample:    'సమాజ సేవల సంభాషణ',
     scriptExampleEn:  'Community services dialogue',
@@ -87,8 +91,8 @@ export const COURSE_META = {
     shortName:        'IELTS',
     nativeScript:     null,
     nativeScriptLang: null,
-    tagline:          'Comprehensive IELTS preparation — Listening, Reading, Writing and Speaking.',
-    teacherYears:     null,
+    tagline:          'Comprehensive IELTS preparation — Listening, Reading, Writing and Speaking — 6+ years teaching experience.',
+    teacherYears:     6,
     freeStudyMaterial: true,
     scriptExample:    null,
     scriptExampleEn:  null,
@@ -98,8 +102,8 @@ export const COURSE_META = {
     shortName:        'PTE',
     nativeScript:     null,
     nativeScriptLang: null,
-    tagline:          'PTE Academic preparation with computer-based test strategies and AI-scoring techniques.',
-    teacherYears:     null,
+    tagline:          'PTE Academic preparation with computer-based test strategies and AI-scoring techniques — 6+ years teaching experience.',
+    teacherYears:     6,
     freeStudyMaterial: true,
     scriptExample:    null,
     scriptExampleEn:  null,
@@ -109,8 +113,8 @@ export const COURSE_META = {
     shortName:        'CELPIP',
     nativeScript:     null,
     nativeScriptLang: null,
-    tagline:          'CELPIP preparation for Canadian PR and citizenship applications.',
-    teacherYears:     null,
+    tagline:          'CELPIP preparation for Canadian PR and citizenship applications — 6+ years teaching experience.',
+    teacherYears:     6,
     freeStudyMaterial: true,
     scriptExample:    null,
     scriptExampleEn:  null,

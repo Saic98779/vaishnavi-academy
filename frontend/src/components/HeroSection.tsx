@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { CalendarDays } from 'lucide-react'
 import EnquiryModal from './EnquiryModal'
-import { CONTACT, EXPERIENCE } from '../content/siteContent'
+import { CONTACT, EXPERIENCE, BRAND_TAGLINE } from '../content/siteContent'
 
 /* ─── World connection data ───────────────────────────── */
 // Geographic positions in SVG viewBox "0 0 100 100"
@@ -301,7 +301,7 @@ function ConnectionMap() {
             boxShadow: '0 2px 16px rgba(0,0,0,0.5)',
             animation: 'va-india-pop 0.5s cubic-bezier(0.34,1.56,0.64,1) 0.5s both',
           }}>
-            Teacher · India
+            Vaishnavi Academy · India
           </div>
         </div>
 
@@ -390,14 +390,14 @@ export default function HeroSection() {
         style={{ background: '#0F172A', paddingTop: 76 }}
       >
         <div className="max-w-[1240px] mx-auto px-5 sm:px-8">
-          <div className="grid lg:grid-cols-[55%_45%] lg:min-h-[calc(100vh-76px-172px)] lg:max-h-[640px]">
+          <div className="grid lg:grid-cols-[55%_45%] lg:min-h-[calc(100vh-76px)]">
 
             {/* ── Left: copy + CTAs ───────────────── */}
             <div className="flex flex-col justify-center pr-0 lg:pr-14 py-16 lg:py-12">
 
               {/* Live badge */}
               <motion.div
-                className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[13px] font-medium mb-8 w-fit"
+                className="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[13px] font-medium mb-4 w-fit"
                 style={{ background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.12)', color: 'rgba(255,255,255,0.7)' }}
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -410,6 +410,17 @@ export default function HeroSection() {
                 Live classes · Google Meet
               </motion.div>
 
+              {/* Tagline */}
+              <motion.p
+                className="text-[13px] font-semibold uppercase tracking-widest mb-8"
+                style={{ color: '#D9A62E', letterSpacing: '0.12em' }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.35, delay: 0.05 }}
+              >
+                {BRAND_TAGLINE}
+              </motion.p>
+
               {/* Headline */}
               <h1
                 className="font-heading font-bold leading-[1.04] mb-6"
@@ -418,31 +429,52 @@ export default function HeroSection() {
                 <motion.span className="block text-white"
                   initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4 }}>
-                  Your NAATI,
+                  Speak confidently.
                 </motion.span>
                 <motion.span className="block text-white"
                   initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4, delay: 0.08 }}>
-                  IELTS or PTE teacher,
+                  Score with precision.
                 </motion.span>
                 <motion.span className="block" style={{ color: '#F87171' }}
                   initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.4, delay: 0.16 }}>
-                  live on Google Meet.
+                  Expert coaching, live.
                 </motion.span>
               </h1>
 
               {/* Supporting text */}
               <motion.p
-                className="text-[18px] sm:text-[19px] leading-relaxed mb-8 max-w-[480px]"
+                className="text-[18px] sm:text-[19px] leading-relaxed mb-6 max-w-[480px]"
                 style={{ color: 'rgba(255,255,255,0.6)' }}
                 initial={{ opacity: 0 }} animate={{ opacity: 1 }}
                 transition={{ duration: 0.4, delay: 0.24 }}
               >
-                One-to-one and group classes with M. Swarnalata Brundavani —{' '}
-                <strong className="text-white font-semibold">{EXPERIENCE.spokenHindi} years</strong> teaching Spoken Hindi,{' '}
-                <strong className="text-white font-semibold">{EXPERIENCE.naatiHindi} years</strong> NAATI Hindi.
+                M. Swarnalata Brundavani brings <strong className="text-white font-semibold">23 years of language expertise</strong> to your screen — personalised coaching for NAATI CCL, IELTS, PTE, CELPIP and Spoken Hindi, built around your goals.
               </motion.p>
+
+              {/* Teaching experience pills */}
+              <motion.div
+                className="flex flex-wrap gap-2 mb-8"
+                initial={{ opacity: 0 }} animate={{ opacity: 1 }}
+                transition={{ duration: 0.4, delay: 0.28 }}
+              >
+                {[
+                  { label: 'Spoken Hindi', years: `${EXPERIENCE.spokenHindi} yrs` },
+                  { label: 'NAATI Hindi',  years: `${EXPERIENCE.naatiHindi} yrs` },
+                  { label: 'NAATI Telugu', years: `${EXPERIENCE.naatiTelugu}+ yrs` },
+                  { label: 'IELTS · PTE · CELPIP', years: `${EXPERIENCE.ielts}+ yrs` },
+                ].map(({ label, years }) => (
+                  <div
+                    key={label}
+                    className="inline-flex items-center gap-2 rounded-[8px] px-3 py-1.5 text-[12px]"
+                    style={{ background: 'rgba(255,255,255,0.07)', border: '1px solid rgba(255,255,255,0.1)' }}
+                  >
+                    <span style={{ color: '#D9A62E', fontWeight: 700 }}>{years}</span>
+                    <span style={{ color: 'rgba(255,255,255,0.5)' }}>{label}</span>
+                  </div>
+                ))}
+              </motion.div>
 
               {/* CTAs */}
               <motion.div
