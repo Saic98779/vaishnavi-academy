@@ -245,13 +245,6 @@ export default function Navbar() {
             >
               Book a free demo
             </button>
-            {/* Mobile: compact demo button */}
-            <button
-              onClick={() => setEnquiryOpen(true)}
-              className="lg:hidden btn-primary px-3.5 py-2 text-[13px]"
-            >
-              Free demo
-            </button>
             <button
               className="lg:hidden p-2 text-[#1B1B1F] hover:text-[#7A1022] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9A62E] rounded-sm"
               onClick={() => setMobileOpen((v) => !v)}
