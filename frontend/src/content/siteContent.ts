@@ -32,9 +32,9 @@ export const EXPERIENCE = {
 }
 
 export const CONTACT = {
-  phone:        '+91 79894 85645',
-  phoneRaw:     '+917989485645',
-  whatsappUrl:  'https://wa.me/917989485645',
+  phone:        '+91 76739 71042',
+  phoneRaw:     '+917673971042',
+  whatsappUrl:  'https://wa.me/917673971042',
   email:        '[EMAIL — PLACEHOLDER]',
   classMethod:  'Google Meet (online)',
 }

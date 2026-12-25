@@ -10,26 +10,37 @@ import { COURSE_META, FAQ_GENERAL, CONTACT } from '../content/siteContent'
 export default function ServiceDetail() {
   const { slug }   = useParams<{ slug: string }>()
   const navigate   = useNavigate()
-  const [service, setService]     = useState<CourseService | null>(null)
-  const [loading, setLoading]     = useState(true)
-  const [mode,    setMode]        = useState<TeachingMode>('ONE_TO_ONE')
-  const [openFaq, setOpenFaq]     = useState<number | null>(null)
+  const [service,  setService]  = useState<CourseService | null>(null)
+  const [loading,  setLoading]  = useState(true)
+  const [notFound, setNotFound] = useState(false)
+  const [mode,     setMode]     = useState<TeachingMode>('ONE_TO_ONE')
+  const [openFaq,  setOpenFaq]  = useState<number | null>(null)
   const [enquiryOpen, setEnquiry] = useState(false)
 
   useEffect(() => {
     if (!slug) return
     setLoading(true)
+    setNotFound(false)
     fetchCourseBySlug(slug)
       .then((s) => { setService(s); setLoading(false) })
-      .catch(() => navigate('/test-prep'))
-  }, [slug, navigate])
+      .catch(() => { setNotFound(true); setLoading(false) })
+  }, [slug])
 
   if (loading) return (
     <div className="min-h-screen flex items-center justify-center" style={{ paddingTop: 76 }}>
       <div className="spinner" />
     </div>
   )
-  if (!service) return null
+
+  if (notFound || !service) return (
+    <div className="min-h-screen flex flex-col items-center justify-center gap-4 text-center px-5" style={{ paddingTop: 76 }}>
+      <h2 className="font-heading font-bold text-[28px] text-[#1B1B1F]">Course not found</h2>
+      <p className="text-[16px] text-[#55555F]">We couldn't load this course. Please try again or browse all courses.</p>
+      <button onClick={() => navigate('/test-prep')} className="btn-primary px-6 py-3 text-[15px]">
+        View all courses
+      </button>
+    </div>
+  )
 
   const meta       = COURSE_META[service.slug as keyof typeof COURSE_META]
   const isNaati    = service.category === 'NAATI CCL'

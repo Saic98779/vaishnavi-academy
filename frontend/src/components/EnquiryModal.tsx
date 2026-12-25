@@ -87,6 +87,7 @@ export default function EnquiryModal({
     const e2: Record<string, string> = {}
     if (!name.trim() || name.trim().length < 2) e2.name = 'Please enter your full name'
     if (!phone.trim() || !/^\+?[0-9\s\-]{7,15}$/.test(phone)) e2.phone = 'Please enter a valid phone number'
+    if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) e2.email = 'Please enter a valid email address'
     if (!consent) e2.consent = 'Please confirm you agree to be contacted'
     setErrors(e2)
     if (Object.keys(e2).length > 0) return
@@ -94,7 +95,7 @@ export default function EnquiryModal({
     try {
       await submitEnquiry({
         name: name.trim(), phone: phone.trim(),
-        email: email.trim() || undefined,
+        email: email.trim(),
         courseSlug: course as CourseSlug, teachingMode: mode as TeachingMode,
         message: message.trim() || undefined, consent,
         sourcePage: window.location.pathname, _honeypot: honey,
@@ -299,9 +300,10 @@ function Step2({
           className={`input-field ${errors.phone ? 'border-red-500 focus:border-red-500 focus:ring-red-100' : ''}`} />
       </Field>
 
-      <Field label="Email (optional)">
+      <Field label="Email *" error={errors.email}>
         <input type="email" autoComplete="email" placeholder="your@email.com"
-          value={email} onChange={(e) => onEmail(e.target.value)} className="input-field" />
+          value={email} onChange={(e) => onEmail(e.target.value)}
+          className={`input-field ${errors.email ? 'border-red-500 focus:border-red-500 focus:ring-red-100' : ''}`} />
       </Field>
 
       <Field label="Message (optional)">
