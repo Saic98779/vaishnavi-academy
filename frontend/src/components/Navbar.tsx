@@ -103,23 +103,23 @@ export default function Navbar() {
               {BRAND_LINE1}<br />{BRAND_LINE2}
             </span>
 
-            {/* Divider — hidden below 360px */}
+            {/* Divider — desktop only */}
             <span
-              className="hidden min-[360px]:inline-block flex-shrink-0 h-[40px] lg:h-[46px] ml-3 mr-3 lg:ml-[18px] lg:mr-[18px]"
+              className="hidden lg:inline-block flex-shrink-0 h-[46px] ml-[18px] mr-[18px]"
               style={{ width: 2, background: '#F2B33D' }}
               aria-hidden="true"
             />
 
-            {/* Tagline — hidden below 360px */}
-            <span className="hidden min-[360px]:flex flex-col flex-shrink-0 whitespace-nowrap">
+            {/* Tagline — desktop only */}
+            <span className="hidden lg:flex flex-col flex-shrink-0 whitespace-nowrap">
               <span
-                className="font-semibold not-italic text-[16px] leading-[20px] lg:text-[19px] lg:leading-[23px]"
+                className="font-semibold not-italic text-[19px] leading-[23px]"
                 style={{ fontFamily: "'Anek Latin', Inter, sans-serif", color: '#1E293B' }}
               >
                 Speak well.
               </span>
               <span
-                className="font-semibold not-italic text-[16px] leading-[20px] lg:text-[19px] lg:leading-[23px]"
+                className="font-semibold not-italic text-[19px] leading-[23px]"
                 style={{ fontFamily: "'Anek Latin', Inter, sans-serif", color: '#965A00' }}
               >
                 Score well.

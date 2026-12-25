@@ -140,7 +140,7 @@ export default function HeroSection() {
 
             {/* ── Right: tutor globe SVG ───────────── */}
             <motion.div
-              className="hidden lg:flex items-center justify-center py-8"
+              className="flex items-center justify-center py-6 lg:py-8"
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.6, delay: 0.2 }}
@@ -148,7 +148,7 @@ export default function HeroSection() {
               <img
                 src={tutorGlobe}
                 alt="Our tutors in India, your classroom anywhere"
-                className="w-full max-w-[540px] h-auto"
+                className="w-full max-w-[340px] sm:max-w-[440px] lg:max-w-[540px] h-auto"
                 draggable={false}
               />
             </motion.div>
