@@ -57,7 +57,7 @@ export default function StatsSection() {
   return (
     <section
       ref={sectionRef}
-      className="py-16 lg:py-[112px]"
+      className="py-10 lg:py-16"
       style={{ background: '#0F172A' }}
       aria-label="Teaching experience"
     >

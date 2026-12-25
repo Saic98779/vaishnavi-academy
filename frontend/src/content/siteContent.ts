@@ -220,13 +220,9 @@ export const FAQ_GENERAL = [
 
 /* ─── TEACHER BIO ────────────────────────────────────── */
 
-export const TEACHER_BIO = `M. Swarnalata Brundavani — widely known through her Vaishnavi Spoken Hindi Tutorials — holds a Master of Arts in Hindi and a Postgraduate Qualification in Translation, complemented by Hindi Pandit training. This academic foundation, together with decades of classroom experience, gives her a rare depth of pedagogical insight.
+export const TEACHER_BIO = `M. Swarnalata Brundavani is a multi-language trainer and exam coach who helps students prepare for IELTS, PTE, CELPIP, and NAATI CCL (Hindi and Telugu). With decades of classroom experience, she guides learners towards their goals in study, work, and migration abroad.
 
-Her specialisation in NAATI CCL Hindi and Telugu preparation has made her a sought-after trainer for Indian-background students pursuing Australian Permanent Residency. NAATI CCL adds 5 crucial points to EOI scores.
-
-For English proficiency — IELTS, PTE, and CELPIP — she brings the same rigour and personalised attention that has become her hallmark. All classes are conducted online via Google Meet, making expert preparation accessible from anywhere.
-
-Her teaching approach: understand each student's current level, target weaknesses precisely, and build confidence through structured practice.`
+Her teaching approach: understand each student's current level, target weaknesses precisely, and build confidence through structured practice. All classes are conducted online via Google Meet, making expert preparation accessible from anywhere.`
 
 /* ─── NOTICE ─────────────────────────────────────────── */
 

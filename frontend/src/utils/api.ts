@@ -53,13 +53,10 @@ export const fetchResources = (params?: {
     : http.get<Resource[]>('/resources', { params }).then((r) => r.data)
 
 /* ─── ENQUIRIES ──────────────────────────────────────── */
+// Always calls the real Node.js email service — never mocked
 
 export const submitEnquiry = (data: EnquiryRequest): Promise<EnquiryResponse> =>
-  USE_MOCK
-    ? new Promise((resolve) =>
-        setTimeout(() => resolve({ success: true, message: 'Demo request received.' }), 800)
-      )
-    : http.post<EnquiryResponse>('/enquiries', data).then((r) => r.data)
+  http.post<EnquiryResponse>('/enquiries', data).then((r) => r.data)
 
 /* ─── Legacy alias (keep old components working during transition) ── */
 export const fetchServices     = fetchCourses

@@ -4,7 +4,7 @@ import { ChevronDown, ChevronUp, ArrowRight } from 'lucide-react'
 import HeroSection from '../components/HeroSection'
 import StatsSection from '../components/StatsSection'
 import EnquiryModal, { useAutoPopup } from '../components/EnquiryModal'
-import { TEACHER_BIO, QUALIFICATIONS, HOW_IT_WORKS, FAQ_GENERAL } from '../content/siteContent'
+import { QUALIFICATIONS, HOW_IT_WORKS, FAQ_GENERAL } from '../content/siteContent'
 
 /* ─── Course logo badges ──────────────────────────────── */
 function CourseLogo({ slug }: { slug: string }) {
@@ -129,9 +129,9 @@ export default function Home() {
       <HeroSection />
 
       {/* 2. COURSES */}
-      <section className="py-16 lg:py-[112px] bg-white" id="courses">
+      <section className="py-10 lg:py-16 bg-white" id="courses">
         <div className="max-w-[1240px] mx-auto px-5 sm:px-8">
-          <div className="flex items-end justify-between gap-4 mb-10">
+          <div className="flex items-end justify-between gap-4 mb-6">
             <h2
               className="font-heading font-bold text-[#1B1B1F]"
               style={{ fontSize: 'clamp(28px, 3.5vw, 44px)', letterSpacing: '-0.02em' }}
@@ -182,7 +182,7 @@ export default function Home() {
       <StatsSection />
 
       {/* 4. MEET YOUR TEACHER */}
-      <section className="py-16 lg:py-[112px] bg-white" id="meet-teacher">
+      <section className="py-10 lg:py-16 bg-white" id="meet-teacher">
         <div className="max-w-[1240px] mx-auto px-5 sm:px-8">
           <div className="grid lg:grid-cols-[3fr_2fr] gap-14 items-start">
 
@@ -191,12 +191,40 @@ export default function Home() {
                 className="font-heading font-bold text-[#1B1B1F] mb-6"
                 style={{ fontSize: 'clamp(28px, 3.5vw, 44px)', letterSpacing: '-0.02em' }}
               >
-                Your language teacher
+                About tutor
               </h2>
-              <div className="space-y-4 text-[17px] leading-relaxed text-[#55555F]">
-                {TEACHER_BIO.split('\n\n').map((para, i) => (
-                  <p key={i}>{para}</p>
-                ))}
+
+              <p className="text-[16px] leading-relaxed text-[#55555F] mb-7">
+                M. Swarnalata Brundavani is a multi-language trainer and exam coach who helps students prepare for IELTS, PTE, CELPIP, and NAATI CCL (Hindi and Telugu). With decades of classroom experience, she guides learners towards their goals in study, work, and migration abroad.
+              </p>
+
+              <div className="space-y-6">
+                <div>
+                  <h3 className="font-heading font-semibold text-[16px] text-[#1B1B1F] mb-1.5">
+                    English proficiency: IELTS, PTE, and CELPIP
+                  </h3>
+                  <p className="text-[15px] leading-relaxed text-[#55555F]">
+                    Her coaching focuses on what each exam demands, with personalised attention and structured practice to strengthen students' weaker areas.
+                  </p>
+                </div>
+
+                <div>
+                  <h3 className="font-heading font-semibold text-[16px] text-[#1B1B1F] mb-1.5">
+                    NAATI CCL: Hindi and Telugu
+                  </h3>
+                  <p className="text-[15px] leading-relaxed text-[#55555F]">
+                    She is a sought-after trainer for Indian-background students pursuing Australian Permanent Residency, for whom a NAATI CCL pass can add 5 valuable points to their EOI score.
+                  </p>
+                </div>
+
+                <div>
+                  <h3 className="font-heading font-semibold text-[16px] text-[#1B1B1F] mb-1.5">
+                    Her teaching approach
+                  </h3>
+                  <p className="text-[15px] leading-relaxed text-[#55555F]">
+                    Understand each student's current level, target weaknesses precisely, and build confidence through structured practice. All classes are conducted online via Google Meet.
+                  </p>
+                </div>
               </div>
             </div>
 
@@ -230,10 +258,10 @@ export default function Home() {
       </section>
 
       {/* 5. HOW CLASSES WORK */}
-      <section className="py-16 lg:py-[112px] bg-[#F4F4F6]" id="how-it-works">
+      <section className="py-10 lg:py-16 bg-[#F4F4F6]" id="how-it-works">
         <div className="max-w-[1240px] mx-auto px-5 sm:px-8">
           <h2
-            className="font-heading font-bold text-[#1B1B1F] mb-12 text-center"
+            className="font-heading font-bold text-[#1B1B1F] mb-6 text-center"
             style={{ fontSize: 'clamp(28px, 3.5vw, 44px)', letterSpacing: '-0.02em' }}
           >
             How classes work
@@ -277,10 +305,10 @@ export default function Home() {
       </section>
 
       {/* 7. FAQ */}
-      <section className="py-16 lg:py-[112px] bg-white" id="faq">
+      <section className="py-10 lg:py-16 bg-white" id="faq">
         <div className="max-w-[800px] mx-auto px-5 sm:px-8">
           <h2
-            className="font-heading font-bold text-[#1B1B1F] mb-10"
+            className="font-heading font-bold text-[#1B1B1F] mb-6"
             style={{ fontSize: 'clamp(28px, 3.5vw, 44px)', letterSpacing: '-0.02em' }}
           >
             Frequently asked questions
@@ -320,7 +348,7 @@ export default function Home() {
       </section>
 
       {/* 8. CLOSING CTA — maroon */}
-      <section className="py-16 lg:py-24" style={{ background: '#7A1022' }}>
+      <section className="py-10 lg:py-16" style={{ background: '#7A1022' }}>
         <div className="max-w-[800px] mx-auto px-5 sm:px-8 text-center">
           <h2 className="font-heading font-bold text-white mb-4" style={{ fontSize: 'clamp(28px, 3vw, 40px)' }}>
             Start with a free 30-minute demo session.
