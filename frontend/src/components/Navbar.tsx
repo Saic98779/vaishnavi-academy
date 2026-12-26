@@ -98,11 +98,20 @@ export default function Navbar() {
             className="flex items-center flex-shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D9A62E] rounded-sm"
           >
             <img src={logoSrc} alt="" aria-hidden="true" className="w-10 h-10 flex-shrink-0 mr-2.5" />
-            <span
-              className="font-heading font-bold text-[#7A1022] leading-[1.15] whitespace-nowrap"
-              style={{ fontSize: 'clamp(14px,1.4vw,20px)' }}
-            >
-              {BRAND_LINE1}<br />{BRAND_LINE2}
+            <span className="flex flex-col">
+              <span
+                className="font-heading font-bold text-[#7A1022] leading-[1.15] whitespace-nowrap"
+                style={{ fontSize: 'clamp(14px,1.4vw,20px)' }}
+              >
+                {BRAND_LINE1}<br />{BRAND_LINE2}
+              </span>
+              {/* Tagline — mobile only */}
+              <span
+                className="lg:hidden whitespace-nowrap font-semibold leading-tight mt-0.5"
+                style={{ fontSize: '10px', fontFamily: "'Anek Latin', Inter, sans-serif", color: '#965A00' }}
+              >
+                Speak well. Score well.
+              </span>
             </span>
 
             {/* Divider — desktop only */}
