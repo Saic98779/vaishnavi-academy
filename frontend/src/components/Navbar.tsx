@@ -42,9 +42,10 @@ const TEST_PREP_LINKS = [
 const [BRAND_LINE1, BRAND_LINE2] = ['Vaishnavi', 'Language Academy']
 
 export default function Navbar() {
-  const [mobileOpen,  setMobileOpen]  = useState(false)
-  const [dropOpen,    setDropOpen]    = useState(false)
-  const [enquiryOpen, setEnquiryOpen] = useState(false)
+  const [mobileOpen,        setMobileOpen]        = useState(false)
+  const [dropOpen,          setDropOpen]          = useState(false)
+  const [enquiryOpen,       setEnquiryOpen]       = useState(false)
+  const [mobileTestPrepOpen, setMobileTestPrepOpen] = useState(false)
   const dropRef  = useRef<HTMLDivElement>(null)
   const location = useLocation()
 
@@ -52,6 +53,7 @@ export default function Navbar() {
   useEffect(() => {
     setMobileOpen(false)
     setDropOpen(false)
+    setMobileTestPrepOpen(false)
   }, [location.pathname])
 
   /* Outside click closes dropdown */
@@ -263,23 +265,45 @@ export default function Navbar() {
           className="fixed inset-0 z-40 bg-white flex flex-col overflow-y-auto lg:hidden"
           style={{ paddingTop: 76 }}
         >
+          {/* Tagline strip */}
+          <div className="px-6 py-4 border-b border-[#E5E5EA] bg-[#FDFAF7]">
+            <p className="font-semibold text-[17px] leading-snug" style={{ fontFamily: "'Anek Latin', Inter, sans-serif", color: '#1E293B' }}>
+              Speak well.{' '}
+              <span style={{ color: '#965A00' }}>Score well.</span>
+            </p>
+          </div>
+
           <nav className="flex flex-col px-4 py-4" aria-label="Mobile navigation">
             <MobileLink to="/" onClick={() => setMobileOpen(false)}>Home</MobileLink>
 
-            <div className="text-[11px] font-semibold uppercase tracking-widest text-[#55555F] px-4 pt-6 pb-2">
+            {/* Collapsible Test Prep section */}
+            <button
+              className="flex items-center justify-between px-4 py-3.5 rounded-[14px] text-[17px] font-medium text-[#1B1B1F] hover:text-[#7A1022] hover:bg-[#F4F4F6] transition-colors focus-visible:outline-none focus-visible:bg-[#F4F4F6] w-full text-left"
+              onClick={() => setMobileTestPrepOpen((v) => !v)}
+              aria-expanded={mobileTestPrepOpen}
+            >
               Test Prep
-            </div>
-            {TEST_PREP_LINKS.map((l) => (
-              <Link
-                key={l.to}
-                to={l.to}
-                onClick={() => setMobileOpen(false)}
-                className="flex flex-col px-4 py-3.5 rounded-[14px] hover:bg-[#F4F4F6] transition-colors focus-visible:outline-none focus-visible:bg-[#F4F4F6]"
-              >
-                <span className="text-[16px] font-semibold text-[#1B1B1F]">{l.label}</span>
-                <span className="text-[13px] text-[#55555F] mt-0.5">{l.desc}</span>
-              </Link>
-            ))}
+              <ChevronDown
+                size={18}
+                className={`transition-transform duration-200 text-[#55555F] ${mobileTestPrepOpen ? 'rotate-180' : ''}`}
+              />
+            </button>
+
+            {mobileTestPrepOpen && (
+              <div className="ml-2 mt-1 mb-1">
+                {TEST_PREP_LINKS.map((l) => (
+                  <Link
+                    key={l.to}
+                    to={l.to}
+                    onClick={() => setMobileOpen(false)}
+                    className="flex flex-col px-4 py-3 rounded-[12px] hover:bg-[#F4F4F6] transition-colors focus-visible:outline-none focus-visible:bg-[#F4F4F6]"
+                  >
+                    <span className="text-[15px] font-semibold text-[#1B1B1F]">{l.label}</span>
+                    <span className="text-[12px] text-[#55555F] mt-0.5">{l.desc}</span>
+                  </Link>
+                ))}
+              </div>
+            )}
 
             <div className="border-t border-[#E5E5EA] my-3 mx-4" />
             <MobileLink to="/about"   onClick={() => setMobileOpen(false)}>About Tutor</MobileLink>
