@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom'
 import { BRAND_NAME, TEACHER_NAME, CONTACT } from '../content/siteContent'
 
+const hasEmail = CONTACT.email && !CONTACT.email.startsWith('[')
+
 const COURSE_LINKS = [
   { label: 'NAATI CCL Hindi',  to: '/test-prep/naati-ccl-hindi' },
   { label: 'NAATI CCL Telugu', to: '/test-prep/naati-ccl-telugu' },
@@ -97,6 +99,15 @@ export default function Footer() {
               >
                 WhatsApp
               </a>
+              {hasEmail && (
+                <a
+                  href={`mailto:${CONTACT.email}`}
+                  className="block text-[15px] transition-colors hover:text-white"
+                  style={{ color: 'rgba(255,255,255,0.6)' }}
+                >
+                  {CONTACT.email}
+                </a>
+              )}
               <div className="text-[15px]" style={{ color: 'rgba(255,255,255,0.6)' }}>
                 Classes via Google Meet
               </div>
