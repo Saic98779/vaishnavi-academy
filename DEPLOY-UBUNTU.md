@@ -89,6 +89,14 @@ server {
     root /var/www/vaishnavi-academy/frontend/dist;
     index index.html;
 
+    # Proxy enquiry form → Node.js email service (port 3002)
+    location /api/v1/enquiries {
+        proxy_pass http://localhost:3002;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+    }
+
     # Serve React SPA — all routes fall back to index.html
     location / {
         try_files $uri $uri/ /index.html;
