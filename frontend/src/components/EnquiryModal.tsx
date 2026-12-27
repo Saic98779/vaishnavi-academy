@@ -7,6 +7,17 @@ import { CONTACT, BRAND_NAME } from '../content/siteContent'
 
 /* ─── Constants ──────────────────────────────────────── */
 
+const COUNTRY_CODES = [
+  { code: '+91',  flag: '🇮🇳', name: 'India' },
+  { code: '+61',  flag: '🇦🇺', name: 'Australia' },
+  { code: '+64',  flag: '🇳🇿', name: 'New Zealand' },
+  { code: '+1',   flag: '🇨🇦', name: 'Canada / USA' },
+  { code: '+44',  flag: '🇬🇧', name: 'UK' },
+  { code: '+65',  flag: '🇸🇬', name: 'Singapore' },
+  { code: '+971', flag: '🇦🇪', name: 'UAE' },
+  { code: '+60',  flag: '🇲🇾', name: 'Malaysia' },
+]
+
 const COURSES: { slug: CourseSlug; label: string }[] = [
   { slug: 'naati-ccl-hindi',  label: 'NAATI CCL Hindi' },
   { slug: 'naati-ccl-telugu', label: 'NAATI CCL Telugu' },
@@ -42,8 +53,9 @@ export default function EnquiryModal({
   const [step,    setStep]    = useState<1 | 2>(1)
   const [courses, setCourses] = useState<CourseSlug[]>(defaultCourse ? [defaultCourse as CourseSlug] : [])
   const [mode,    setMode]    = useState<TeachingMode | ''>(defaultMode)
-  const [name,    setName]    = useState('')
-  const [phone,   setPhone]   = useState('')
+  const [name,        setName]        = useState('')
+  const [countryCode, setCountryCode] = useState('+91')
+  const [phone,       setPhone]       = useState('')
   const [email,   setEmail]   = useState('')
   const [message, setMessage] = useState('')
   const [consent, setConsent] = useState(false)
@@ -58,7 +70,7 @@ export default function EnquiryModal({
       setStep(1)
       setCourses(defaultCourse ? [defaultCourse as CourseSlug] : [])
       setMode(defaultMode)
-      setName(''); setPhone(''); setEmail(''); setMessage('')
+      setName(''); setCountryCode('+91'); setPhone(''); setEmail(''); setMessage('')
       setConsent(false); setHoney(''); setErrors({}); setSuccess(false)
       document.body.style.overflow = 'hidden'
       setTimeout(() => firstFocusRef.current?.focus(), 50)
@@ -94,7 +106,7 @@ export default function EnquiryModal({
     if (honey) return
     const e2: Record<string, string> = {}
     if (!name.trim() || name.trim().length < 2) e2.name = 'Please enter your full name'
-    if (!phone.trim() || !/^\+?[0-9\s\-]{7,15}$/.test(phone)) e2.phone = 'Please enter a valid phone number'
+    if (!phone.trim() || !/^[0-9\s\-]{6,14}$/.test(phone.trim())) e2.phone = 'Please enter a valid phone number'
     if (!email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) e2.email = 'Please enter a valid email address'
     if (!consent) e2.consent = 'Please confirm you agree to be contacted'
     setErrors(e2)
@@ -102,7 +114,7 @@ export default function EnquiryModal({
     setLoading(true)
     try {
       await submitEnquiry({
-        name: name.trim(), phone: phone.trim(),
+        name: name.trim(), phone: `${countryCode}${phone.trim()}`,
         email: email.trim(),
         courseSlug: courses[0] as CourseSlug, teachingMode: mode as TeachingMode,
         message: [courses.length > 1 ? `Courses: ${courseNames}` : '', message.trim()].filter(Boolean).join('\n') || undefined,
@@ -184,10 +196,12 @@ export default function EnquiryModal({
                 />
               ) : (
                 <Step2
-                  name={name} phone={phone} email={email} message={message}
+                  name={name} countryCode={countryCode} phone={phone}
+                  email={email} message={message}
                   consent={consent} honey={honey} errors={errors} loading={loading}
                   courseNames={courseNames} modeName={modeName}
-                  onBack={() => setStep(1)} onName={setName} onPhone={setPhone}
+                  onBack={() => setStep(1)} onName={setName}
+                  onCountryCode={setCountryCode} onPhone={setPhone}
                   onEmail={setEmail} onMessage={setMessage} onConsent={setConsent}
                   onHoney={setHoney} onSubmit={handleSubmit}
                 />
@@ -288,14 +302,15 @@ function Step1({
 /* ─── Step 2 ─────────────────────────────────────────── */
 
 function Step2({
-  name, phone, email, message, consent, honey, errors, loading,
-  courseNames, modeName, onBack, onName, onPhone, onEmail, onMessage,
+  name, countryCode, phone, email, message, consent, honey, errors, loading,
+  courseNames, modeName, onBack, onName, onCountryCode, onPhone, onEmail, onMessage,
   onConsent, onHoney, onSubmit,
 }: {
-  name: string; phone: string; email: string; message: string
+  name: string; countryCode: string; phone: string; email: string; message: string
   consent: boolean; honey: string; errors: Record<string, string>
   loading: boolean; courseNames: string; modeName: string
-  onBack: () => void; onName: (v: string) => void; onPhone: (v: string) => void
+  onBack: () => void; onName: (v: string) => void
+  onCountryCode: (v: string) => void; onPhone: (v: string) => void
   onEmail: (v: string) => void; onMessage: (v: string) => void
   onConsent: (v: boolean) => void; onHoney: (v: string) => void
   onSubmit: (e: React.FormEvent) => void
@@ -320,9 +335,25 @@ function Step2({
       </Field>
 
       <Field label="Phone / WhatsApp *" error={errors.phone}>
-        <input type="tel" autoComplete="tel" placeholder="+91 98765 43210"
-          value={phone} onChange={(e) => onPhone(e.target.value)}
-          className={`input-field ${errors.phone ? 'border-red-500 focus:border-red-500 focus:ring-red-100' : ''}`} />
+        <div className={`flex rounded-[10px] border overflow-hidden ${errors.phone ? 'border-red-500' : 'border-[#D1D1D6]'} focus-within:border-[#7A1022] focus-within:ring-2 focus-within:ring-[#7A102220] transition-all`}>
+          <select
+            value={countryCode}
+            onChange={(e) => onCountryCode(e.target.value)}
+            className="bg-[#F4F4F6] text-[14px] text-[#1B1B1F] px-2 py-2.5 border-r border-[#D1D1D6] outline-none cursor-pointer flex-shrink-0"
+            style={{ minWidth: 90 }}
+          >
+            {COUNTRY_CODES.map((c) => (
+              <option key={c.code + c.name} value={c.code}>
+                {c.flag} {c.code}
+              </option>
+            ))}
+          </select>
+          <input
+            type="tel" autoComplete="tel" placeholder="98765 43210"
+            value={phone} onChange={(e) => onPhone(e.target.value)}
+            className="flex-1 px-3 py-2.5 text-[14px] outline-none bg-white text-[#1B1B1F] placeholder:text-[#AEAEB2]"
+          />
+        </div>
       </Field>
 
       <Field label="Email *" error={errors.email}>
