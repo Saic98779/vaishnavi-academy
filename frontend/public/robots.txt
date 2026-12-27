@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://frontend-jade-ten-z897apgw60.vercel.app/sitemap.xml
