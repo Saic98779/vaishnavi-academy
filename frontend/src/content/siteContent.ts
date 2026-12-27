@@ -25,7 +25,7 @@ export const QUALIFICATIONS = [
 export const EXPERIENCE = {
   spokenHindi: 23,       // years
   naatiHindi:  11,       // years
-  naatiTelugu: 10,       // years
+  naatiTelugu: 7,        // years
   ielts:       10,       // years
   pte:         10,       // years
   celpip:      10,       // years
@@ -80,7 +80,7 @@ export const COURSE_META = {
     shortName:        'NAATI Telugu',
     nativeScript:     'తెలుగు',
     nativeScriptLang: 'telugu',
-    tagline:          'Earn 5 PR points with expert NAATI CCL Telugu coaching — 10+ years specialised experience.',
+    tagline:          'Earn 5 PR points with expert NAATI CCL Telugu coaching — 7+ years specialised experience.',
     teacherYears:     7,
     freeStudyMaterial: '[CONFIRM — PLACEHOLDER]',
     scriptExample:    'సమాజ సేవల సంభాషణ',
