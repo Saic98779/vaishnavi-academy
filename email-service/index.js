@@ -8,7 +8,23 @@ const app  = express()
 const PORT = process.env.PORT || 3001
 
 app.use(express.json())
-app.use(cors())
+
+const ALLOWED_ORIGINS = [
+  'https://vaishnavilanguageacademy.com',
+  'https://www.vaishnavilanguageacademy.com',
+  'http://localhost:5173',
+  'http://localhost:4173',
+]
+
+app.use(cors({
+  origin: (origin, callback) => {
+    // Allow requests with no origin (e.g. curl, Postman, server-to-server)
+    if (!origin || ALLOWED_ORIGINS.includes(origin)) return callback(null, true)
+    callback(new Error(`CORS: origin '${origin}' not allowed`))
+  },
+  methods: ['GET', 'POST', 'OPTIONS'],
+  allowedHeaders: ['Content-Type'],
+}))
 
 /* ─── Request logger ─────────────────────────────────── */
 app.use((req, _res, next) => {
