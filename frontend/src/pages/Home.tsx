@@ -201,7 +201,7 @@ export default function Home() {
               </h2>
 
               <p className="text-[16px] leading-relaxed text-[#55555F] mb-7">
-                M. Swarnalata Brundavani is a multi-language trainer and exam coach who helps students prepare for IELTS, PTE, CELPIP, and NAATI CCL (Hindi and Telugu). With decades of classroom experience, she guides learners towards their goals in study, work, and migration abroad.
+                M. Swarnalata Brundavani is a dedicated tutor and multi-language trainer and exam coach who helps students prepare for NAATI CCL (Hindi and Telugu), IELTS, PTE, and CELPIP. With decades of classroom experience, she guides learners towards their goals in study, work, and migration abroad.
               </p>
 
               <div className="space-y-6">

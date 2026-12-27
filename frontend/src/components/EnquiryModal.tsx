@@ -40,7 +40,7 @@ export default function EnquiryModal({
   isOpen, onClose, defaultCourse = '', defaultMode = '',
 }: Props) {
   const [step,    setStep]    = useState<1 | 2>(1)
-  const [course,  setCourse]  = useState<CourseSlug | ''>(defaultCourse)
+  const [courses, setCourses] = useState<CourseSlug[]>(defaultCourse ? [defaultCourse as CourseSlug] : [])
   const [mode,    setMode]    = useState<TeachingMode | ''>(defaultMode)
   const [name,    setName]    = useState('')
   const [phone,   setPhone]   = useState('')
@@ -55,7 +55,9 @@ export default function EnquiryModal({
 
   useEffect(() => {
     if (isOpen) {
-      setStep(1); setCourse(defaultCourse); setMode(defaultMode)
+      setStep(1)
+      setCourses(defaultCourse ? [defaultCourse as CourseSlug] : [])
+      setMode(defaultMode)
       setName(''); setPhone(''); setEmail(''); setMessage('')
       setConsent(false); setHoney(''); setErrors({}); setSuccess(false)
       document.body.style.overflow = 'hidden'
@@ -73,10 +75,16 @@ export default function EnquiryModal({
     return () => document.removeEventListener('keydown', onKey)
   }, [isOpen, onClose])
 
+  const toggleCourse = (slug: CourseSlug) => {
+    setCourses((prev) =>
+      prev.includes(slug) ? prev.filter((s) => s !== slug) : [...prev, slug]
+    )
+  }
+
   const goStep2 = () => {
     const e: Record<string, string> = {}
-    if (!course) e.course = 'Please select a course'
-    if (!mode)   e.mode   = 'Please select a session type'
+    if (courses.length === 0) e.course = 'Please select at least one course'
+    if (!mode)                e.mode   = 'Please select a session type'
     setErrors(e)
     if (Object.keys(e).length === 0) setStep(2)
   }
@@ -96,8 +104,9 @@ export default function EnquiryModal({
       await submitEnquiry({
         name: name.trim(), phone: phone.trim(),
         email: email.trim(),
-        courseSlug: course as CourseSlug, teachingMode: mode as TeachingMode,
-        message: message.trim() || undefined, consent,
+        courseSlug: courses[0] as CourseSlug, teachingMode: mode as TeachingMode,
+        message: [courses.length > 1 ? `Courses: ${courseNames}` : '', message.trim()].filter(Boolean).join('\n') || undefined,
+        consent,
         sourcePage: window.location.pathname, _honeypot: honey,
       })
       setSuccess(true)
@@ -108,10 +117,10 @@ export default function EnquiryModal({
     }
   }
 
-  const courseName = COURSES.find((c) => c.slug === course)?.label ?? ''
-  const modeName   = MODES.find((m) => m.value === mode)?.label ?? ''
-  const waMsg      = `Hi, I'd like to book a free demo for ${courseName}${modeName ? ` (${modeName})` : ''}.`
-  const waUrl      = `${CONTACT.whatsappUrl}?text=${encodeURIComponent(waMsg)}`
+  const courseNames = courses.map((s) => COURSES.find((c) => c.slug === s)?.label ?? s).join(', ')
+  const modeName    = MODES.find((m) => m.value === mode)?.label ?? ''
+  const waMsg       = `Hi, I'd like to book a free demo for ${courseNames}${modeName ? ` (${modeName})` : ''}.`
+  const waUrl       = `${CONTACT.whatsappUrl}?text=${encodeURIComponent(waMsg)}`
 
   return (
     <AnimatePresence>
@@ -166,18 +175,18 @@ export default function EnquiryModal({
             {/* Body */}
             <div className="p-6">
               {success ? (
-                <SuccessView courseName={courseName} modeName={modeName} waUrl={waUrl} onClose={onClose} />
+                <SuccessView courseNames={courseNames} modeName={modeName} waUrl={waUrl} onClose={onClose} />
               ) : step === 1 ? (
                 <Step1
-                  course={course} mode={mode} errors={errors}
-                  onCourse={setCourse} onMode={setMode} onNext={goStep2}
+                  courses={courses} mode={mode} errors={errors}
+                  onToggleCourse={toggleCourse} onMode={setMode} onNext={goStep2}
                   firstFocusRef={firstFocusRef}
                 />
               ) : (
                 <Step2
                   name={name} phone={phone} email={email} message={message}
                   consent={consent} honey={honey} errors={errors} loading={loading}
-                  courseName={courseName} modeName={modeName}
+                  courseNames={courseNames} modeName={modeName}
                   onBack={() => setStep(1)} onName={setName} onPhone={setPhone}
                   onEmail={setEmail} onMessage={setMessage} onConsent={setConsent}
                   onHoney={setHoney} onSubmit={handleSubmit}
@@ -194,35 +203,49 @@ export default function EnquiryModal({
 /* ─── Step 1 ─────────────────────────────────────────── */
 
 function Step1({
-  course, mode, errors, onCourse, onMode, onNext, firstFocusRef,
+  courses, mode, errors, onToggleCourse, onMode, onNext, firstFocusRef,
 }: {
-  course: CourseSlug | ''; mode: TeachingMode | ''; errors: Record<string, string>
-  onCourse: (v: CourseSlug | '') => void; onMode: (v: TeachingMode | '') => void
+  courses: CourseSlug[]; mode: TeachingMode | ''; errors: Record<string, string>
+  onToggleCourse: (v: CourseSlug) => void; onMode: (v: TeachingMode | '') => void
   onNext: () => void; firstFocusRef: React.RefObject<HTMLButtonElement>
 }) {
   return (
     <div className="space-y-5">
       <div>
-        <label className="block text-[15px] font-medium mb-3 text-[#1B1B1F]">
+        <label className="block text-[15px] font-medium mb-1 text-[#1B1B1F]">
           Which course are you interested in?
         </label>
+        <p className="text-[13px] text-[#55555F] mb-3">You can select multiple courses.</p>
         <div className="grid grid-cols-2 gap-2">
-          {COURSES.map((c) => (
-            <button
-              key={c.slug}
-              ref={c.slug === COURSES[0].slug ? firstFocusRef : undefined}
-              type="button"
-              onClick={() => onCourse(c.slug)}
-              className="py-2.5 px-3 rounded-[12px] text-[14px] font-medium text-left transition-all"
-              style={
-                course === c.slug
-                  ? { background: '#7A1022', color: 'white', border: '2px solid #7A1022' }
-                  : { background: 'white', border: '2px solid #E5E5EA', color: '#1B1B1F' }
-              }
-            >
-              {c.label}
-            </button>
-          ))}
+          {COURSES.map((c) => {
+            const selected = courses.includes(c.slug)
+            return (
+              <button
+                key={c.slug}
+                ref={c.slug === COURSES[0].slug ? firstFocusRef : undefined}
+                type="button"
+                onClick={() => onToggleCourse(c.slug)}
+                className="py-2.5 px-3 rounded-[12px] text-[14px] font-medium text-left transition-all flex items-center gap-2"
+                style={
+                  selected
+                    ? { background: '#7A1022', color: 'white', border: '2px solid #7A1022' }
+                    : { background: 'white', border: '2px solid #E5E5EA', color: '#1B1B1F' }
+                }
+              >
+                <span
+                  className="flex-shrink-0 w-4 h-4 rounded-[4px] border flex items-center justify-center"
+                  style={selected ? { background: 'rgba(255,255,255,0.25)', borderColor: 'rgba(255,255,255,0.4)' } : { borderColor: '#D1D1D6' }}
+                >
+                  {selected && (
+                    <svg width="10" height="8" viewBox="0 0 10 8" fill="none">
+                      <path d="M1 4L3.5 6.5L9 1" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+                    </svg>
+                  )}
+                </span>
+                {c.label}
+              </button>
+            )
+          })}
         </div>
         {errors.course && <p className="text-red-500 text-[13px] mt-1">{errors.course}</p>}
       </div>
@@ -266,12 +289,12 @@ function Step1({
 
 function Step2({
   name, phone, email, message, consent, honey, errors, loading,
-  courseName, modeName, onBack, onName, onPhone, onEmail, onMessage,
+  courseNames, modeName, onBack, onName, onPhone, onEmail, onMessage,
   onConsent, onHoney, onSubmit,
 }: {
   name: string; phone: string; email: string; message: string
   consent: boolean; honey: string; errors: Record<string, string>
-  loading: boolean; courseName: string; modeName: string
+  loading: boolean; courseNames: string; modeName: string
   onBack: () => void; onName: (v: string) => void; onPhone: (v: string) => void
   onEmail: (v: string) => void; onMessage: (v: string) => void
   onConsent: (v: boolean) => void; onHoney: (v: string) => void
@@ -280,10 +303,12 @@ function Step2({
   return (
     <form onSubmit={onSubmit} noValidate className="space-y-4">
       {/* Step 1 summary */}
-      <div className="rounded-[12px] px-4 py-3 text-[14px] bg-[#F4F4F6] flex items-center gap-2">
-        <span className="font-medium text-[#1B1B1F]">{courseName}</span>
-        {modeName && <><span className="text-[#55555F]">·</span><span className="text-[#7A1022]">{modeName}</span></>}
-        <button type="button" onClick={onBack} className="ml-auto text-[13px] underline text-[#7A1022]">
+      <div className="rounded-[12px] px-4 py-3 text-[14px] bg-[#F4F4F6] flex items-start gap-2">
+        <div className="flex-1 min-w-0">
+          <span className="font-medium text-[#1B1B1F]">{courseNames}</span>
+          {modeName && <><span className="text-[#55555F]"> · </span><span className="text-[#7A1022]">{modeName}</span></>}
+        </div>
+        <button type="button" onClick={onBack} className="flex-shrink-0 text-[13px] underline text-[#7A1022]">
           Change
         </button>
       </div>
@@ -348,14 +373,14 @@ function Step2({
 /* ─── Success ────────────────────────────────────────── */
 
 function SuccessView({
-  courseName, modeName, waUrl, onClose,
-}: { courseName: string; modeName: string; waUrl: string; onClose: () => void }) {
+  courseNames, modeName, waUrl, onClose,
+}: { courseNames: string; modeName: string; waUrl: string; onClose: () => void }) {
   return (
     <div className="text-center py-4">
       <CheckCircle size={52} className="mx-auto mb-4 text-[#25D366]" />
       <h3 className="font-heading text-[20px] font-bold mb-2 text-[#1B1B1F]">Request sent!</h3>
       <p className="text-[15px] leading-relaxed mb-2 text-[#55555F]">
-        {`We'll be in touch within 24 hours to schedule your free ${courseName}${modeName ? ` (${modeName})` : ''} demo.`}
+        {`We'll be in touch within 24 hours to schedule your free ${courseNames}${modeName ? ` (${modeName})` : ''} demo.`}
       </p>
       <p className="text-[14px] mb-6 text-[#55555F]">
         WhatsApp is the fastest way to reach us in the meantime.

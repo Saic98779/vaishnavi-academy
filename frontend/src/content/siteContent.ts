@@ -24,7 +24,7 @@ export const QUALIFICATIONS = [
 
 export const EXPERIENCE = {
   spokenHindi: 23,       // years
-  naatiHindi:  11,       // years
+  naatiHindi:  12,       // years
   naatiTelugu: 7,        // years
   ielts:       10,       // years
   pte:         10,       // years
@@ -220,7 +220,7 @@ export const FAQ_GENERAL = [
 
 /* ─── TEACHER BIO ────────────────────────────────────── */
 
-export const TEACHER_BIO = `M. Swarnalata Brundavani is a multi-language trainer and exam coach who helps students prepare for IELTS, PTE, CELPIP, and NAATI CCL (Hindi and Telugu). With decades of classroom experience, she guides learners towards their goals in study, work, and migration abroad.
+export const TEACHER_BIO = `M. Swarnalata Brundavani is a dedicated tutor and multi-language trainer and exam coach who helps students prepare for NAATI CCL (Hindi and Telugu), IELTS, PTE, and CELPIP. With decades of classroom experience, she guides learners towards their goals in study, work, and migration abroad.
 
 Her teaching approach: understand each student's current level, target weaknesses precisely, and build confidence through structured practice. All classes are conducted online via Google Meet, making expert preparation accessible from anywhere.`
 

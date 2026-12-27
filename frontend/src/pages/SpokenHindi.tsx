@@ -10,6 +10,7 @@ const WHAT_YOU_LEARN = [
   'Vocabulary for everyday situations',
   'Sentence structure and word order',
   'Daily-use Hindi phrases and expressions',
+  'Hindi phrases and expressions for business persons',
   'Hindi conversations at all levels: beginner to advanced',
 ]
 

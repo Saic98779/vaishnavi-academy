@@ -66,11 +66,11 @@ export default function Navbar() {
     return () => document.removeEventListener('mousedown', handler)
   }, [])
 
-  /* Scroll lock when mobile menu open */
+  /* Scroll lock when mobile menu or desktop dropdown open */
   useEffect(() => {
-    document.body.style.overflow = mobileOpen ? 'hidden' : ''
+    document.body.style.overflow = (mobileOpen || dropOpen) ? 'hidden' : ''
     return () => { document.body.style.overflow = '' }
-  }, [mobileOpen])
+  }, [mobileOpen, dropOpen])
 
   const isTestPrepActive =
     location.pathname.startsWith('/test-prep') ||

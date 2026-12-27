@@ -83,7 +83,7 @@ export default function HeroSection() {
                 initial={{ opacity: 0 }} animate={{ opacity: 1 }}
                 transition={{ duration: 0.4, delay: 0.24 }}
               >
-                M. Swarnalata Brundavani brings <strong className="text-white font-semibold">23 years of language expertise</strong> to your screen — personalised coaching for NAATI CCL, IELTS, PTE, CELPIP and Spoken Hindi, built around your goals.
+                M. Swarnalata Brundavani brings <strong className="text-white font-semibold">23 years of language expertise</strong> to your screen — personalised coaching for NAATI CCL Telugu/Hindi, IELTS, PTE, CELPIP and Spoken Hindi, built around your goals.
               </motion.p>
 
               {/* Teaching experience pills */}
