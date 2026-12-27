@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback, useId } from 'react'
+import { useState, useEffect, useRef, useCallback } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { X, CheckCircle, Loader2, ChevronRight } from 'lucide-react'
 import { submitEnquiry } from '../utils/api'
@@ -8,14 +8,14 @@ import { CONTACT, BRAND_NAME } from '../content/siteContent'
 /* ─── Constants ──────────────────────────────────────── */
 
 const COUNTRY_CODES = [
-  { code: '+91',  flag: '🇮🇳', name: 'India' },
-  { code: '+61',  flag: '🇦🇺', name: 'Australia' },
-  { code: '+64',  flag: '🇳🇿', name: 'New Zealand' },
-  { code: '+1',   flag: '🇨🇦', name: 'Canada / USA' },
-  { code: '+44',  flag: '🇬🇧', name: 'UK' },
-  { code: '+65',  flag: '🇸🇬', name: 'Singapore' },
-  { code: '+971', flag: '🇦🇪', name: 'UAE' },
-  { code: '+60',  flag: '🇲🇾', name: 'Malaysia' },
+  { code: '+91',  iso: 'in', name: 'India' },
+  { code: '+61',  iso: 'au', name: 'Australia' },
+  { code: '+64',  iso: 'nz', name: 'New Zealand' },
+  { code: '+1',   iso: 'ca', name: 'Canada / USA' },
+  { code: '+44',  iso: 'gb', name: 'UK' },
+  { code: '+65',  iso: 'sg', name: 'Singapore' },
+  { code: '+971', iso: 'ae', name: 'UAE' },
+  { code: '+60',  iso: 'my', name: 'Malaysia' },
 ]
 
 const COURSES: { slug: CourseSlug; label: string }[] = [
@@ -452,43 +452,63 @@ export function useAutoPopup(): { autoOpen: boolean; dismissAuto: () => void } {
 
 /* ─── Country Code Picker ────────────────────────────── */
 
+function FlagImg({ iso }: { iso: string }) {
+  return (
+    <img
+      src={`https://flagcdn.com/20x15/${iso}.png`}
+      width={20} height={15}
+      alt={iso.toUpperCase()}
+      className="rounded-[2px] flex-shrink-0 object-cover"
+    />
+  )
+}
+
 function CountryCodePicker({ value, onChange }: { value: string; onChange: (v: string) => void }) {
   const [open, setOpen] = useState(false)
-  const ref = useRef<HTMLDivElement>(null)
-  const id = useId()
+  const [dropPos, setDropPos] = useState({ top: 0, left: 0, width: 0 })
+  const btnRef = useRef<HTMLButtonElement>(null)
   const selected = COUNTRY_CODES.find((c) => c.code === value) ?? COUNTRY_CODES[0]
 
+  const openDropdown = () => {
+    if (btnRef.current) {
+      const r = btnRef.current.getBoundingClientRect()
+      setDropPos({ top: r.bottom + 4, left: r.left, width: 200 })
+    }
+    setOpen(true)
+  }
+
   useEffect(() => {
+    if (!open) return
     const handler = (e: MouseEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false)
+      if (btnRef.current && !btnRef.current.contains(e.target as Node)) setOpen(false)
     }
     document.addEventListener('mousedown', handler)
     return () => document.removeEventListener('mousedown', handler)
-  }, [])
+  }, [open])
 
   return (
-    <div ref={ref} className="relative flex-shrink-0">
+    <div className="relative flex-shrink-0">
       <button
+        ref={btnRef}
         type="button"
-        onClick={() => setOpen((v) => !v)}
+        onClick={open ? () => setOpen(false) : openDropdown}
         className="flex items-center gap-1.5 bg-[#F4F4F6] px-3 py-2.5 h-full border-r border-[#D1D1D6] text-[14px] text-[#1B1B1F] outline-none cursor-pointer hover:bg-[#EBEBEF] transition-colors"
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-label="Select country code"
       >
-        <span className="text-[18px] leading-none">{selected.flag}</span>
+        <FlagImg iso={selected.iso} />
         <span className="font-medium">{selected.code}</span>
-        <svg width="10" height="6" viewBox="0 0 10 6" fill="none" className={`transition-transform ${open ? 'rotate-180' : ''}`}>
+        <svg width="10" height="6" viewBox="0 0 10 6" fill="none" className={`transition-transform duration-200 ${open ? 'rotate-180' : ''}`}>
           <path d="M1 1l4 4 4-4" stroke="#55555F" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
         </svg>
       </button>
 
       {open && (
         <div
-          id={id}
           role="listbox"
-          className="absolute top-full left-0 mt-1 bg-white border border-[#E5E5EA] rounded-[12px] shadow-lg z-50 overflow-hidden"
-          style={{ minWidth: 180 }}
+          className="fixed bg-white border border-[#E5E5EA] rounded-[12px] shadow-xl overflow-hidden"
+          style={{ top: dropPos.top, left: dropPos.left, width: dropPos.width, zIndex: 9999 }}
         >
           {COUNTRY_CODES.map((c) => (
             <button
@@ -497,11 +517,11 @@ function CountryCodePicker({ value, onChange }: { value: string; onChange: (v: s
               role="option"
               aria-selected={c.code === value}
               onClick={() => { onChange(c.code); setOpen(false) }}
-              className={`flex items-center gap-2.5 w-full px-3 py-2.5 text-left text-[14px] hover:bg-[#F4F4F6] transition-colors ${c.code === value ? 'bg-[#FDF2F4] text-[#7A1022] font-semibold' : 'text-[#1B1B1F]'}`}
+              className={`flex items-center gap-2.5 w-full px-3 py-2.5 text-left text-[13px] hover:bg-[#F4F4F6] transition-colors ${c.code === value ? 'bg-[#FDF2F4] text-[#7A1022] font-semibold' : 'text-[#1B1B1F]'}`}
             >
-              <span className="text-[18px] leading-none">{c.flag}</span>
-              <span>{c.name}</span>
-              <span className="ml-auto text-[#55555F] font-medium">{c.code}</span>
+              <FlagImg iso={c.iso} />
+              <span className="flex-1">{c.name}</span>
+              <span className="text-[#55555F] font-medium">{c.code}</span>
             </button>
           ))}
         </div>
