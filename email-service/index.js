@@ -10,6 +10,12 @@ const PORT = process.env.PORT || 3001
 app.use(express.json())
 app.use(cors())
 
+/* ─── Request logger ─────────────────────────────────── */
+app.use((req, _res, next) => {
+  console.log(`[${new Date().toISOString()}] ${req.method} ${req.path} — body keys: ${Object.keys(req.body || {}).join(', ') || 'none'}`)
+  next()
+})
+
 /* ─── Gmail transporter ──────────────────────────────── */
 
 const transporter = nodemailer.createTransport({
@@ -365,6 +371,12 @@ app.post('/api/v1/enquiries', async (req, res) => {
 /* ─── Health check ───────────────────────────────────── */
 
 app.get('/health', (_req, res) => res.json({ status: 'ok', service: 'email-service' }))
+
+/* ─── Global error handler ───────────────────────────── */
+app.use((err, req, res, _next) => {
+  console.error(`[${new Date().toISOString()}] Unhandled error on ${req.method} ${req.path}:`, err.message)
+  res.status(500).json({ success: false, message: 'Server error: ' + err.message })
+})
 
 /* ─── Start ──────────────────────────────────────────── */
 
