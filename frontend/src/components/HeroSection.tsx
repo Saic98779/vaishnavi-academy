@@ -145,13 +145,13 @@ export default function HeroSection() {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.6, delay: 0.2 }}
             >
-              <motion.img
+              <img
                 src={tutorGlobe}
                 alt="Our tutors in India, your classroom anywhere"
-                className="w-full max-w-[340px] sm:max-w-[440px] lg:max-w-[540px] h-auto"
+                className="w-full max-w-[340px] sm:max-w-[440px] lg:max-w-[540px] h-auto globe-float"
                 draggable={false}
-                animate={{ y: [0, -14, 0] }}
-                transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
+                width={540}
+                height={540}
               />
             </motion.div>
 

@@ -123,8 +123,18 @@
 ::-webkit-scrollbar-thumb { background: #7A1022; border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: #5E0C1A; }
 
+/* ── Globe float (CSS — compositor thread, no JS cost) ── */
+@keyframes globe-float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-14px); }
+}
+.globe-float {
+  animation: globe-float 4s ease-in-out 1s infinite;
+}
+
 /* ── Reduced motion ───────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   .exp-bar { transition: none; }
+  .globe-float { animation: none; }
   * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }

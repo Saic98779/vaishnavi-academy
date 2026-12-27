@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { Menu, X, ChevronDown, ArrowRight } from 'lucide-react'
 import EnquiryModal from './EnquiryModal'
-import logoSrc from '../../Images/logo-icon.svg'
+import logoSrc from '../../Images/logo-clean.svg'
 
 /* ─── Test Prep dropdown data ─────────────────────────── */
 const TEST_PREP_LINKS = [
