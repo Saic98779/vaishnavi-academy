@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback } from 'react'
+import { useState, useEffect, useRef, useCallback, useId } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { X, CheckCircle, Loader2, ChevronRight } from 'lucide-react'
 import { submitEnquiry } from '../utils/api'
@@ -336,18 +336,7 @@ function Step2({
 
       <Field label="Phone / WhatsApp *" error={errors.phone}>
         <div className={`flex rounded-[10px] border overflow-hidden ${errors.phone ? 'border-red-500' : 'border-[#D1D1D6]'} focus-within:border-[#7A1022] focus-within:ring-2 focus-within:ring-[#7A102220] transition-all`}>
-          <select
-            value={countryCode}
-            onChange={(e) => onCountryCode(e.target.value)}
-            className="bg-[#F4F4F6] text-[14px] text-[#1B1B1F] px-2 py-2.5 border-r border-[#D1D1D6] outline-none cursor-pointer flex-shrink-0"
-            style={{ minWidth: 90 }}
-          >
-            {COUNTRY_CODES.map((c) => (
-              <option key={c.code + c.name} value={c.code}>
-                {c.flag} {c.code}
-              </option>
-            ))}
-          </select>
+          <CountryCodePicker value={countryCode} onChange={onCountryCode} />
           <input
             type="tel" autoComplete="tel" placeholder="98765 43210"
             value={phone} onChange={(e) => onPhone(e.target.value)}
@@ -459,6 +448,66 @@ export function useAutoPopup(): { autoOpen: boolean; dismissAuto: () => void } {
   }, [])
 
   return { autoOpen, dismissAuto }
+}
+
+/* ─── Country Code Picker ────────────────────────────── */
+
+function CountryCodePicker({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+  const [open, setOpen] = useState(false)
+  const ref = useRef<HTMLDivElement>(null)
+  const id = useId()
+  const selected = COUNTRY_CODES.find((c) => c.code === value) ?? COUNTRY_CODES[0]
+
+  useEffect(() => {
+    const handler = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false)
+    }
+    document.addEventListener('mousedown', handler)
+    return () => document.removeEventListener('mousedown', handler)
+  }, [])
+
+  return (
+    <div ref={ref} className="relative flex-shrink-0">
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        className="flex items-center gap-1.5 bg-[#F4F4F6] px-3 py-2.5 h-full border-r border-[#D1D1D6] text-[14px] text-[#1B1B1F] outline-none cursor-pointer hover:bg-[#EBEBEF] transition-colors"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-label="Select country code"
+      >
+        <span className="text-[18px] leading-none">{selected.flag}</span>
+        <span className="font-medium">{selected.code}</span>
+        <svg width="10" height="6" viewBox="0 0 10 6" fill="none" className={`transition-transform ${open ? 'rotate-180' : ''}`}>
+          <path d="M1 1l4 4 4-4" stroke="#55555F" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+        </svg>
+      </button>
+
+      {open && (
+        <div
+          id={id}
+          role="listbox"
+          className="absolute top-full left-0 mt-1 bg-white border border-[#E5E5EA] rounded-[12px] shadow-lg z-50 overflow-hidden"
+          style={{ minWidth: 180 }}
+        >
+          {COUNTRY_CODES.map((c) => (
+            <button
+              key={c.code + c.name}
+              type="button"
+              role="option"
+              aria-selected={c.code === value}
+              onClick={() => { onChange(c.code); setOpen(false) }}
+              className={`flex items-center gap-2.5 w-full px-3 py-2.5 text-left text-[14px] hover:bg-[#F4F4F6] transition-colors ${c.code === value ? 'bg-[#FDF2F4] text-[#7A1022] font-semibold' : 'text-[#1B1B1F]'}`}
+            >
+              <span className="text-[18px] leading-none">{c.flag}</span>
+              <span>{c.name}</span>
+              <span className="ml-auto text-[#55555F] font-medium">{c.code}</span>
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  )
 }
 
 /* ─── Helpers ────────────────────────────────────────── */
