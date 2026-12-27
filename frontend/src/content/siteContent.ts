@@ -24,7 +24,7 @@ export const QUALIFICATIONS = [
 
 export const EXPERIENCE = {
   spokenHindi: 23,       // years
-  naatiHindi:  11.5,     // years
+  naatiHindi:  11,       // years
   naatiTelugu: 7,        // years
   ielts:       6,        // years
   pte:         6,        // years
@@ -70,7 +70,7 @@ export const COURSE_META = {
     nativeScript:     'हिन्दी',
     nativeScriptLang: 'devanagari',
     tagline:          'Earn 5 PR points for Australian migration with expert NAATI CCL Hindi coaching.',
-    teacherYears:     11.5,
+    teacherYears:     11,
     freeStudyMaterial: '[CONFIRM — PLACEHOLDER]',
     scriptExample:    'स्वास्थ्य सेवाओं के बारे में बातचीत',
     scriptExampleEn:  'Conversation about health services',

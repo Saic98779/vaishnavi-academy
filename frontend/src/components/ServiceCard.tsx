@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
+import { motion } from 'framer-motion'
 import type { CourseService, CourseSlug } from '../types'
 import EnquiryModal from './EnquiryModal'
 
@@ -24,9 +25,11 @@ export default function ServiceCard({ service, index = 0 }: Props) {
 
   return (
     <>
-      <div
-        className="bg-white rounded-[24px] p-6 flex flex-col border border-[#E5E5EA] transition-shadow hover:shadow-menu"
+      <motion.div
+        className="bg-white rounded-[24px] p-6 flex flex-col border border-[#E5E5EA]"
         style={{ animationDelay: delay }}
+        whileHover={{ y: -5, boxShadow: '0 16px 40px rgba(107,15,26,0.13)' }}
+        transition={{ duration: 0.2, ease: 'easeOut' }}
       >
         {/* Category tag */}
         <div className="mb-3">
@@ -74,7 +77,7 @@ export default function ServiceCard({ service, index = 0 }: Props) {
             Enquire
           </button>
         </div>
-      </div>
+      </motion.div>
 
       <EnquiryModal
         isOpen={enquiryOpen}

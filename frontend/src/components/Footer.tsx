@@ -22,7 +22,7 @@ const QUICK_LINKS = [
 export default function Footer() {
   return (
     <footer style={{ background: '#1B1B1F', color: 'white' }}>
-      <div className="max-w-[1240px] mx-auto px-5 sm:px-8 py-16">
+      <div className="max-w-[1240px] mx-auto px-5 sm:px-8 pt-16 pb-28 lg:pb-16">
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
 
           {/* Brand */}
@@ -111,6 +111,12 @@ export default function Footer() {
           <p>© {new Date().getFullYear()} {BRAND_NAME}. All rights reserved.</p>
           <p>Not affiliated with or endorsed by NAATI, British Council, Pearson, or CELPIP.</p>
         </div>
+        <p
+          className="mt-4 text-center text-[11px] tracking-widest uppercase"
+          style={{ color: 'rgba(255,255,255,0.15)' }}
+        >
+          {BRAND_NAME}
+        </p>
       </div>
     </footer>
   )

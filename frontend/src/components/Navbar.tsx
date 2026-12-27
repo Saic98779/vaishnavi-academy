@@ -100,15 +100,15 @@ export default function Navbar() {
             <img src={logoSrc} alt="" aria-hidden="true" className="w-10 h-10 flex-shrink-0 mr-2.5" />
             <span className="flex flex-col">
               <span
-                className="font-heading font-bold text-[#7A1022] leading-[1.15] whitespace-nowrap"
-                style={{ fontSize: 'clamp(14px,1.4vw,20px)' }}
+                className="font-heading font-bold text-[#7A1022] leading-[1.15]"
+                style={{ fontSize: 'clamp(12px,1.4vw,20px)', whiteSpace: 'nowrap' }}
               >
                 {BRAND_LINE1}<br />{BRAND_LINE2}
               </span>
               {/* Tagline — mobile only */}
               <span
-                className="lg:hidden whitespace-nowrap font-semibold leading-tight mt-0.5"
-                style={{ fontSize: '10px', fontFamily: "'Anek Latin', Inter, sans-serif", color: '#965A00' }}
+                className="lg:hidden whitespace-nowrap font-semibold leading-tight mt-1"
+                style={{ fontSize: '12px', fontFamily: "'Anek Latin', Inter, sans-serif", color: '#7A5200' }}
               >
                 Speak well. Score well.
               </span>

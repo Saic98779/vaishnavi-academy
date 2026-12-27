@@ -94,7 +94,7 @@ export default function HeroSection() {
               >
                 {[
                   { label: 'Spoken Hindi', years: `${EXPERIENCE.spokenHindi} yrs` },
-                  { label: 'NAATI Hindi',  years: `${EXPERIENCE.naatiHindi} yrs` },
+                  { label: 'NAATI Hindi',  years: `${EXPERIENCE.naatiHindi}+ yrs` },
                   { label: 'NAATI Telugu', years: `${EXPERIENCE.naatiTelugu}+ yrs` },
                   { label: 'IELTS · PTE · CELPIP', years: `${EXPERIENCE.ielts}+ yrs` },
                 ].map(({ label, years }) => (
@@ -145,11 +145,13 @@ export default function HeroSection() {
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.6, delay: 0.2 }}
             >
-              <img
+              <motion.img
                 src={tutorGlobe}
                 alt="Our tutors in India, your classroom anywhere"
                 className="w-full max-w-[340px] sm:max-w-[440px] lg:max-w-[540px] h-auto"
                 draggable={false}
+                animate={{ y: [0, -14, 0] }}
+                transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
               />
             </motion.div>
 

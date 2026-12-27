@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { ChevronDown, ChevronUp, ArrowRight } from 'lucide-react'
 import HeroSection from '../components/HeroSection'
 import StatsSection from '../components/StatsSection'
+import FadeUp from '../components/FadeUp'
 import EnquiryModal, { useAutoPopup } from '../components/EnquiryModal'
 import { QUALIFICATIONS, HOW_IT_WORKS, FAQ_GENERAL } from '../content/siteContent'
 
@@ -82,7 +83,7 @@ const COURSES_LIST = [
   {
     slug: 'naati-ccl-hindi',
     name: 'NAATI CCL Hindi',
-    desc: 'Earn 5 PR points for Australian migration. Live coaching with 11½ years of specialist experience.',
+    desc: 'Earn 5 PR points for Australian migration. Live coaching with 11+ years of specialist experience.',
     path: '/test-prep/naati-ccl-hindi',
   },
   {
@@ -131,6 +132,7 @@ export default function Home() {
       {/* 2. COURSES */}
       <section className="py-10 lg:py-16 bg-white" id="courses">
         <div className="max-w-[1240px] mx-auto px-5 sm:px-8">
+          <FadeUp>
           <div className="flex items-end justify-between gap-4 mb-6">
             <h2
               className="font-heading font-bold text-[#1B1B1F]"
@@ -167,6 +169,8 @@ export default function Home() {
             ))}
           </div>
 
+          </FadeUp>
+          <FadeUp delay={0.1}>
           <div className="mt-10">
             <button
               onClick={() => setEnquiryOpen(true)}
@@ -175,6 +179,7 @@ export default function Home() {
               Book a free demo
             </button>
           </div>
+          </FadeUp>
         </div>
       </section>
 
@@ -184,6 +189,7 @@ export default function Home() {
       {/* 4. MEET YOUR TEACHER */}
       <section className="py-10 lg:py-16 bg-white" id="meet-teacher">
         <div className="max-w-[1240px] mx-auto px-5 sm:px-8">
+          <FadeUp>
           <div className="grid lg:grid-cols-[3fr_2fr] gap-14 items-start">
 
             <div>
@@ -254,6 +260,7 @@ export default function Home() {
               </Link>
             </div>
           </div>
+          </FadeUp>
         </div>
       </section>
 
@@ -267,6 +274,7 @@ export default function Home() {
             How classes work
           </h2>
 
+          <FadeUp>
           <div className="relative">
             {/* Connecting line — desktop only */}
             <div
@@ -292,7 +300,9 @@ export default function Home() {
             ))}
           </div>
           </div>{/* end relative wrapper */}
+          </FadeUp>
 
+          <FadeUp delay={0.1}>
           <div className="text-center mt-12">
             <button
               onClick={() => setEnquiryOpen(true)}
@@ -301,18 +311,21 @@ export default function Home() {
               Book a free demo
             </button>
           </div>
+          </FadeUp>
         </div>
       </section>
 
       {/* 7. FAQ */}
       <section className="py-10 lg:py-16 bg-white" id="faq">
         <div className="max-w-[800px] mx-auto px-5 sm:px-8">
+          <FadeUp>
           <h2
             className="font-heading font-bold text-[#1B1B1F] mb-6"
             style={{ fontSize: 'clamp(28px, 3.5vw, 44px)', letterSpacing: '-0.02em' }}
           >
             Frequently asked questions
           </h2>
+          </FadeUp>
 
           <div className="space-y-2">
             {FAQ_GENERAL.map((item, i) => (
@@ -348,7 +361,7 @@ export default function Home() {
       </section>
 
       {/* 8. CLOSING CTA — maroon */}
-      <section className="py-10 lg:py-16" style={{ background: '#7A1022' }}>
+      <section className="pt-10 pb-24 lg:py-16" style={{ background: '#7A1022' }}>
         <div className="max-w-[800px] mx-auto px-5 sm:px-8 text-center">
           <h2 className="font-heading font-bold text-white mb-4" style={{ fontSize: 'clamp(28px, 3vw, 40px)' }}>
             Start with a free 30-minute demo session.

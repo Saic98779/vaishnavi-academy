@@ -5,7 +5,7 @@ const MAX = EXPERIENCE.spokenHindi
 
 const BARS = [
   { key: 'sh' as const, label: 'Spoken Hindi',              target: EXPERIENCE.spokenHindi,  pct: 100,                                      suffix: '' },
-  { key: 'nh' as const, label: 'NAATI CCL Hindi',           target: EXPERIENCE.naatiHindi,   pct: (EXPERIENCE.naatiHindi  / MAX) * 100,     suffix: '' },
+  { key: 'nh' as const, label: 'NAATI CCL Hindi',           target: EXPERIENCE.naatiHindi,   pct: (EXPERIENCE.naatiHindi  / MAX) * 100,     suffix: '+' },
   { key: 'nt' as const, label: 'NAATI CCL Telugu',          target: EXPERIENCE.naatiTelugu,  pct: (EXPERIENCE.naatiTelugu / MAX) * 100,     suffix: '+' },
   { key: 'et' as const, label: 'IELTS · PTE · CELPIP',     target: EXPERIENCE.ielts,        pct: (EXPERIENCE.ielts       / MAX) * 100,     suffix: '+' },
 ]
