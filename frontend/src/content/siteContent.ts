@@ -32,17 +32,17 @@ export const EXPERIENCE = {
 }
 
 export const CONTACT = {
-  phone:        '+91 76739 71042',
-  phoneRaw:     '+917673971042',
-  whatsappUrl:  'https://wa.me/917673971042',
-  email:        '[EMAIL — PLACEHOLDER]',
+  phone:        '+91 79894 85645',
+  phoneRaw:     '+917989485645',
+  whatsappUrl:  'https://wa.me/917989485645',
+  email:        'vaishnavilanguageacademy@gmail.com',
   classMethod:  'Google Meet (online)',
 }
 
 export const PLACEHOLDER = {
   totalStudents:    '[TOTAL STUDENTS — PLACEHOLDER]',
   studentsPerYear:  '[STUDENTS PER YEAR — PLACEHOLDER]',
-  email:            '[EMAIL — PLACEHOLDER]',
+  email:            'vaishnavilanguageacademy@gmail.com',
   portrait:         null as string | null,  // set to portrait URL when available
   batchStart:       '[NEXT BATCH DATE — PLACEHOLDER]',
 
