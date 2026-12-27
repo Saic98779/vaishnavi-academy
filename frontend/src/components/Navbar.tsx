@@ -274,14 +274,6 @@ export default function Navbar() {
           className="fixed inset-0 z-40 bg-white flex flex-col overflow-y-auto lg:hidden"
           style={{ paddingTop: 76 }}
         >
-          {/* Tagline strip */}
-          <div className="px-6 py-4 border-b border-[#E5E5EA] bg-[#FDFAF7]">
-            <p className="font-semibold text-[17px] leading-snug" style={{ fontFamily: "'Anek Latin', Inter, sans-serif", color: '#1E293B' }}>
-              Speak well.{' '}
-              <span style={{ color: '#965A00' }}>Score well.</span>
-            </p>
-          </div>
-
           <nav className="flex flex-col px-4 py-4" aria-label="Mobile navigation">
             <MobileLink to="/" onClick={() => setMobileOpen(false)}>Home</MobileLink>
 
@@ -319,14 +311,7 @@ export default function Navbar() {
             <MobileLink to="/contact" onClick={() => setMobileOpen(false)}>Contact</MobileLink>
           </nav>
 
-          <div className="px-4 pb-10 mt-auto pt-4">
-            <button
-              onClick={() => { setMobileOpen(false); setEnquiryOpen(true) }}
-              className="btn-primary w-full py-4 text-[16px]"
-            >
-              Book a free demo
-            </button>
-          </div>
+          <div className="pb-6" />
         </div>
       )}
 
