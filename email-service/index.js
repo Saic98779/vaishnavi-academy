@@ -353,7 +353,8 @@ app.post('/api/v1/enquiries', async (req, res) => {
 
   const mailOptions = {
     from:    `"Vaishnavi Language Academy" <${process.env.GMAIL_USER}>`,
-    to:      email,
+    to:      process.env.GMAIL_USER,
+    replyTo: email,
     subject: `New Demo Request — ${name} | ${course}`,
     html:    buildEmailHtml({ name, phone, email, courseSlug, teachingMode, message, sourcePage }),
   }
